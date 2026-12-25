@@ -1,1 +1,3 @@
 # Doubtful papers that the weekly update has already listed: DOI and ORCID iD.
+10.48550/arxiv.2512.16416 0000-0003-3623-4928
+10.1103/zh8h-bvph 0000-0002-0497-1096
