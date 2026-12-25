@@ -8,11 +8,17 @@ Anyone can read it and take a list of papers from it. People invited to this rep
 
 **A group member's papers.** On **Publications**, choose the name under **Person**, and a year if you like. **Copy this list** is for Word or email. **Download BibTeX** saves the papers showing as a `.bib` file.
 
+![The Publications tab with one person chosen, showing their papers by year and the copy and download buttons](images/publications.png)
+
 **Anyone's papers, also if they are not in the group.** On **People**, enter the name and ORCID iD and press **Look up**. Under **Get this list**:
 
 1. Choose **MSSL papers** or **All papers**.
 2. If some are missing, open **Add missing papers** and paste BibTeX, for example from Google Scholar (tick the papers in your profile, then Export > BibTeX). Papers already in the list are not added twice.
 3. Press **Copy list** or **Download BibTeX**.
+
+![The People tab after looking up a made-up person, Jane Doe, with the Get this list section open](images/get-a-list.png)
+
+*Jane Doe and these papers are made up for the picture.*
 
 Nothing you do there is saved to the website. Check the list before you use it:
 
@@ -27,6 +33,10 @@ Look yourself up on **People** and press the **Add** button. GitHub opens with a
 
 ## For editors
 
+Everything here is public, including names, ORCID iDs and dates.
+
+To invite an editor, go to **Settings > Collaborators**. Editors can change every file here, so a few are enough. Each needs a free GitHub account and has to accept the invitation.
+
 ### Add a person
 
 1. On **People**, enter the name and ORCID iD and press **Look up**.
@@ -38,7 +48,14 @@ The person and all their papers that list MSSL are added after a few minutes, an
 
 **Suggest people** lists MSSL authors who already publish with the members and work mostly on space plasma, the heliosphere or magnetospheres (at least half of their papers, by OpenAlex topic). Tick the ones in the group, or **Select all**, and press **Add**. Solar and planetary researchers can appear too, because the topics overlap.
 
-**Update everyone's papers** finds and adds new papers for the whole group. Nothing runs on a schedule, so press it now and then.
+### Add a member's new papers
+
+- **For one person:** on **People**, find them under **Group members** and press **Check for new**. If it finds any, press the **Add** button, then **Create** on GitHub.
+- **For the whole group:** press **Update everyone's papers**, then **Create** on GitHub. Nothing runs on a schedule, so do this about once a month.
+
+Members who are not editors can press **Check for new** too. Their request waits under **Issues** until an editor does the same check and closes it.
+
+A very new paper may not be in the public records yet, so try again a week or two later. If it is listed under "Not added: no affiliation recorded", tick it before you press **Add**. If it is not found at all, add it by hand.
 
 ### Which papers are added
 
@@ -49,7 +66,7 @@ The person and all their papers that list MSSL are added after a few minutes, an
 
 ### Correct a paper, or add one by hand
 
-Click **Add or correct a paper** on the page, paste the BibTeX at the end of `papers.bib`, and commit. The page updates in a few minutes.
+Click **Add or correct a paper** on the page, paste the BibTeX at the end of `papers.bib`, and commit. The page updates in a few minutes. For someone who is not an editor, GitHub turns this into a pull request, which an editor can check and merge.
 
 - Search the page for the title first. A paper that is pasted twice shows twice.
 - Add `affil = {yes},` to an entry if the paper lists MSSL, or `affil = {no},` to keep it off the normal list. Readers can still see it by switching off **MSSL affiliation only**.
@@ -64,16 +81,6 @@ Add or change a line in `people.csv`: `First Last,0000-0000-0000-0000,2025-09-22
 Run `git pull` before you change anything, because people and papers added on the website are saved on GitHub first. To try the page, run `python -m http.server 8000` in this folder and open http://localhost:8000.
 
 The rules for which papers count are in both `index.html` and `add_papers.py`. Change both together.
-
-## Set up a copy (once)
-
-1. On GitHub, create a new **public** repository and add everything in this folder.
-2. Check that `add-papers.yml` and `check-papers.yml` arrived in `.github/workflows`. Computers often hide folders that start with a dot.
-3. **Settings > Pages**: under Branch choose `main` and `/ (root)`, then Save. After a few minutes the page is at `https://YOUR-NAME.github.io/YOUR-REPOSITORY/`.
-4. **Settings > General**: check that **Issues** is switched on.
-5. **Settings > Collaborators**: invite the editors. They can change every file here, so a few people are enough. Each needs a free GitHub account and has to accept the invitation.
-
-Everything here is public, including names, ORCID iDs and dates.
 
 ## Extra: the older check
 
