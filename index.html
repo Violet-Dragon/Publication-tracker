@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasma group publications</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+/* Change these to restyle the page: light colour first, dark second */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170b10);--ink:light-dark(#1d1015,#f8ecf0);--soft:light-dark(#6a525b,#c3a7b1);--line:light-dark(#e6d7dd,#442833);--accent:light-dark(#c2154d,#ff86aa);--link:light-dark(#00657f,#6fd3ec)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:36px 16px 64px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:48px}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1}h1{font-size:clamp(32px,5vw,44px);margin:0 0 12px}h2{font-size:26px;margin:30px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--accent);scroll-margin-top:16px}
+#years{border-left:2px solid var(--ink);padding-left:12px;align-self:start;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;display:grid}
+button{font:inherit;color:var(--link);background:none;border:1px solid;border-radius:8px;min-height:44px;padding:8px 16px;font-weight:600;cursor:pointer}#years button{border:0;color:var(--ink);text-align:left;padding:4px 8px;min-height:36px;font-weight:400}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}a{color:var(--link)}
+.tools{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:20px 0 14px}label{font-size:14px;font-weight:600}input,select{display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 12px;font:inherit;font-weight:400;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}ul{margin:0;padding-left:20px}li{margin-bottom:10px;overflow-wrap:anywhere}.soft{color:var(--soft);font-size:15px}
+@media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr);gap:24px}#years{order:2;position:static;border:0;padding:0;display:flex;flex-wrap:wrap}#list{order:3}main{display:contents}#top{order:1}}
+</style></head><body><div class="wrap">
+<nav id="years" aria-label="Years"></nav>
+<main><div id="top"><h1>Plasma group publications</h1><p id="sum" class="soft" role="status">Loading…</p>
+<div class="tools"><label>Search<input id="q" type="search"></label><label>Person<select id="who"><option value="">Everyone</option></select></label></div>
+<div class="acts"><button id="copy">Copy this list</button><a id="edit" hidden>Add or correct a paper</a><a href="papers.bib" download>Download BibTeX</a></div></div>
+<div id="list"></div></main></div>
+<script>
+const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2010\u2011]/g,'-').toLowerCase();
+const cleanDoi=s=>(String(s||'').match(/10\.\d{4,9}\/[^\s"<>{},;]+/)||[''])[0].replace(/[.)\]]+$/,'').toLowerCase();
+function untex(s){const m={'"':'\u0308',"'":'\u0301','`':'\u0300','^':'\u0302','~':'\u0303',c:'\u0327',v:'\u030c',u:'\u0306',H:'\u030b','=':'\u0304','.':'\u0307',k:'\u0328',r:'\u030a'};
+ return s.replace(/\\i(?![a-z])/g,'i').replace(/\\(["'`^~=.])\s*\{?([A-Za-z])\}?/g,(_,a,l)=>l+m[a]).replace(/\\([cvuHkr])(?:\s+|\s*\{)([A-Za-z])\}?/g,(_,a,l)=>l+m[a])
+ .replace(/\\(ss|oe|ae|aa|AA|o|O|l|L)(?![A-Za-z])\s*/g,(_,k)=>({ss:'ß',oe:'œ',ae:'æ',aa:'å',AA:'Å',o:'ø',O:'Ø',l:'ł',L:'Ł'})[k]).replace(/\\([&%_#$])/g,'$1').replace(/[{}]/g,'').replace(/---?/g,'–').replace(/~/g,' ').replace(/\s+/g,' ').trim().normalize('NFC')}
+const flip=n=>{const a=n.split(',').map(x=>x.trim());return a.length>1?(a[a.length-1]+' '+a.slice(0,-1).join(' ')).trim():n.trim()};
+function parseBib(t){const out=[];const re=/@(\w+)\s*\{/g;let m;
+ while(m=re.exec(t)){let i=re.lastIndex,d=1,j=i;for(;j<t.length&&d;j++){if(t[j]==='\\'){j++;continue}if(t[j]==='{')d++;else if(t[j]==='}')d--}
+  const kind=m[1].toLowerCase(),b=t.slice(i,j-1);re.lastIndex=j;if(/^(comment|string|preamble)$/.test(kind))continue;
+  const f={};let k=b.indexOf(',')+1;
+  while(k>0&&k<b.length){const h=/^[\s,]*([\w-]+)\s*=\s*/.exec(b.slice(k));if(!h)break;k+=h[0].length;let v='';
+   if(b[k]==='{'||b[k]==='"'){const q=b[k]==='"';let e=0,s=++k;for(;k<b.length;k++){if(b[k]==='\\'){k++;continue}if(b[k]==='{')e++;else if(b[k]==='}'){if(!e&&!q)break;e--}else if(q&&b[k]==='"'&&!e)break}v=b.slice(s,k);k++}
+   else{const s=k;while(k<b.length&&b[k]!==',')k++;v=b.slice(s,k)}
+   f[h[1].toLowerCase()]=v}
+  const ven=untex(f.journal||f.journaltitle||f.booktitle||f.school||f.publisher||''),arx=/arxiv/i.test((f.archiveprefix||f.eprinttype||'')+ven);
+  out.push({title:untex(f.title||''),authors:(f.author||'').split(/\s+and\s+/i).map(x=>flip(untex(x))).filter(Boolean),venue:ven||(arx?'arXiv':''),year:+((f.year||f.date||'').match(/\d{4}/)||[0])[0],doi:cleanDoi(f.doi||f.url),type:/thesis/.test(kind)?'thesis':/proceedings|conference/.test(kind)?'conference':arx&&(!ven||/arxiv/i.test(ven))?'preprint':kind==='article'?'journal':'other',...(f.affil==='yes'?{affil:'yes'}:{})})}
+ return out}
+function isBy(name,author){const w=s=>fold(s).replace(/[^\p{L}\s-]/gu,' ').trim().split(/\s+/),a=w(name),b=w(author);for(const x of[a,b])if(/^\p{L}-/u.test(x[0]))x[0]=x[0][0];return!!a[0]&&!!b[0]&&a[a.length-1]===b[b.length-1]&&a[0][0]===b[0][0]&&(a[0].length<2||b[0].length<2||a[0]===b[0])}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},past=m=>!!m.until&&String(m.until)<today();
+const day=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})};
+const inDates=(m,p)=>p.affil==='yes'||p.affil!=='no'&&(!+p.year||(!m.from||+p.year>=+String(m.from).slice(0,4))&&(!m.until||+p.year<=+String(m.until).slice(0,4)));
+const cite=a=>{const sf=/^(.+?),?\s+(Jr\.?|Sr\.?|II|III|IV)$/.exec(a.trim());if(sf&&/\s/.test(sf[1]))return cite(sf[1])+' '+sf[2];const w=a.trim().split(/\s+/);if(w.length<2)return a;let k=0;while(k<w.length-1&&/^(\p{Lu}\p{Ll}?\.?-?)+$/u.test(w[k])&&(w[k].includes('.')||w[k].length<3))k++;if(!k){k=w.length-1;while(k>1&&/^(de|di|del|della|la|le|van|von|der|den|el|al|mac)$/i.test(w[k-1]))k--}
+ return w.slice(k).join(' ')+' '+w.slice(0,k).map(x=>x.includes('.')?x.replace(/[^\p{L}-]/gu,''):x.split('-').map(y=>y[0]).join('-')).join('')};
+
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let papers=[],people=[];
+const who=p=>people.filter(m=>inDates(m,p)&&p.authors.some(a=>isBy(m.name,a)));
+const parsePeople=t=>t.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).map(l=>l.split(',').map(x=>x.trim().replace(/^"|"$/g,''))).filter(c=>c[0]).map(([name,orcid,from,until])=>({name,orcid,from,until}));
+function groups(){const q=fold($('q').value),n=$('who').value,g=new Map();
+ papers.filter(p=>p.title&&p.affil!=='no'&&(!q||fold([p.title,p.authors.join(' '),p.venue,p.doi].join(' ')).includes(q))&&(!n||who(p).some(m=>m.name===n))).sort((a,b)=>cite(a.authors[0]||'').localeCompare(cite(b.authors[0]||''))).forEach(p=>{const k=p.type==='thesis'?'PhD theses':p.year?String(p.year):'Undated';g.has(k)||g.set(k,[]);g.get(k).push(p)});
+ const o=k=>/^\d/.test(k)?-k:k==='Undated'?1:2;return[...g].sort((a,b)=>o(a[0])-o(b[0]))}
+const line=p=>{const w=who(p);return[p.authors.map(x=>w.some(m=>isBy(m.name,x))?`<b>${esc(cite(x))}</b>`:esc(cite(x))).join(', '),esc(p.title),esc(p.venue),p.doi?`<a href="https://doi.org/${esc(encodeURI(p.doi))}">${esc(p.doi)}</a>`:''].filter(Boolean).join(', ')};
+const htmlOf=g=>g.map(([k,l])=>`<h2 data-y="${esc(k)}">${esc(k)}</h2><ul>${l.map(p=>`<li>${line(p)}</li>`).join('')}</ul>`).join('');
+function draw(){const g=groups(),n=g.reduce((a,x)=>a+x[1].length,0),bad=papers.filter(p=>!p.title).length;$('list').innerHTML=htmlOf(g)||'<p>No papers match.</p>';$('years').innerHTML=g.map(([k])=>`<button data-go="${esc(k)}">${esc(k)}</button>`).join('');$('sum').textContent=n+(n===1?' paper':' papers')+(bad?`. ${bad} entries in papers.bib have no title and are not shown.`:'')}
+$('years').onclick=e=>{const y=e.target.dataset.go;if(y)[...document.querySelectorAll('[data-y]')].find(x=>x.dataset.y===y)?.scrollIntoView()};
+$('q').oninput=$('who').oninput=draw;
+$('copy').onclick=async()=>{const g=groups(),h=htmlOf(g).replace(/ data-y="[^"]*"/g,''),d=new DOMParser().parseFromString(h.replace(/<li>/g,'<li>• ').replace(/<\/(li|h2)>/g,'\n</$1>'),'text/html').body.textContent;let ok=true;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([d],{type:'text/plain'})})])}catch{try{await navigator.clipboard.writeText(d)}catch{ok=false}}
+ $('copy').textContent=ok?'Copied':'Copying was blocked';setTimeout(()=>$('copy').textContent='Copy this list',2500)};
+/* the edit link works out the repository from the github.io address */
+const gh=/^([\w-]+)\.github\.io$/.exec(location.hostname);if(gh){$('edit').href=`https://github.com/${gh[1]}/${location.pathname.split('/')[1]||location.hostname}/edit/HEAD/papers.bib`;$('edit').hidden=false}
+const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.text()});
+Promise.all([load('papers.bib'),load('people.csv')]).then(([b,c])=>{papers=parseBib(b);people=parsePeople(c);$('who').insertAdjacentHTML('beforeend',people.map(m=>`<option>${esc(m.name)}</option>`).join(''));draw()}).catch(()=>$('sum').textContent='The list could not be loaded. If you opened this file from a folder, view it on GitHub Pages instead.');
+</script></body></html>

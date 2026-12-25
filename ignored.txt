@@ -1,0 +1,1 @@
+# Papers that are not ours. One DOI per line, and the check will not suggest them again.

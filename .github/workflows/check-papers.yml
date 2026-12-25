@@ -1,0 +1,36 @@
+name: Check for new papers
+# Runs only when someone clicks "Run workflow"
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        description: How many months to look back
+        default: "12"
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search Crossref
+        env:
+          MONTHS: ${{ inputs.months }}
+        run: python3 check_papers.py "$MONTHS"
+      - name: Show the result
+        if: always()
+        run: if [ -f summary.md ]; then cat summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Propose the new papers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.ref_name }}
+          BRANCH: new-papers-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          if git diff --quiet -- papers.bib; then echo "No new papers to add."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -m "Add new papers" -- papers.bib
+          git push origin "$BRANCH"
+          gh pr create --base "$BASE" --head "$BRANCH" --title "New papers to confirm" --body-file summary.md
