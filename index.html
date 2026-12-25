@@ -68,7 +68,7 @@ button{font:inherit;color:var(--link);background:none;border:1px solid;border-ra
 <div class="panel">
 <div class="tools"><label>Search<input id="q" type="search" placeholder="Title, author, journal or DOI"></label><label>Person<select id="who"><option value="">Everyone</option></select></label><label>Year<select id="yr"><option value="">All years</option></select></label></div>
 <div id="chips" class="chips" aria-label="Active filters"></div>
-<div class="acts"><button id="copy">Copy this list</button><a href="papers.bib" download>Download BibTeX</a><a id="edit" hidden>Add or correct a paper</a><span id="sum" class="soft" role="status" style="margin-left:auto">Loading…</span></div>
+<div class="acts"><button id="copy">Copy this list</button><a id="bib" href="papers.bib" download>Download BibTeX</a><a id="edit" hidden>Add or correct a paper</a><span id="sum" class="soft" role="status" style="margin-left:auto">Loading…</span></div>
 </div>
 <nav id="years" aria-label="Years"></nav>
 <div id="list"></div>
@@ -105,7 +105,7 @@ function parseBib(t){const out=[];const re=/@(\w+)\s*\{/g;let m;
    else{const s=k;while(k<b.length&&b[k]!==',')k++;v=b.slice(s,k)}
    f[h[1].toLowerCase()]=v}
   const ven=untex(f.journal||f.journaltitle||f.booktitle||f.school||f.publisher||''),arx=/arxiv/i.test((f.archiveprefix||f.eprinttype||'')+ven);
-  out.push({title:untex(f.title||''),authors:(f.author||'').split(/\s+and\s+/i).map(x=>flip(untex(x))).filter(Boolean),venue:ven||(arx?'arXiv':''),year:+((f.year||f.date||'').match(/\d{4}/)||[0])[0],doi:cleanDoi(f.doi||f.url),url:/^https?:\/\/\S+$/i.test(f.url||'')?f.url:'',type:/thesis/.test(kind)?'thesis':/proceedings|conference/.test(kind)?'conference':arx&&(!ven||/arxiv/i.test(ven))?'preprint':kind==='article'?'journal':'other',...(/^(yes|no)$/.test(f.affil)?{affil:f.affil}:{})})}
+  out.push({raw:t.slice(m.index,j).trim()+(cut>=0?'\n}':''),title:untex(f.title||''),authors:(f.author||'').split(/\s+and\s+/i).map(x=>flip(untex(x))).filter(Boolean),venue:ven||(arx?'arXiv':''),year:+((f.year||f.date||'').match(/\d{4}/)||[0])[0],doi:cleanDoi(f.doi||f.url),url:/^https?:\/\/\S+$/i.test(f.url||'')?f.url:'',type:/thesis/.test(kind)?'thesis':/proceedings|conference/.test(kind)?'conference':arx&&(!ven||/arxiv/i.test(ven))?'preprint':kind==='article'?'journal':'other',...(/^(yes|no)$/.test(f.affil)?{affil:f.affil}:{})})}
  return out}
 /* same last name and first initial; full first names must agree, though Chris matches Christopher */
 /* a name given in two scripts, such as "Wei 伟 Zhang 张", is matched on its Latin letters */
@@ -145,6 +145,12 @@ $('tab-pub').onclick=()=>tab('pub');$('tab-new').onclick=()=>tab('new');
 $('copy').onclick=async()=>{const g=groups(),h=htmlOf(g).replace(/ data-y="[^"]*"/g,''),d=new DOMParser().parseFromString(h.replace(/<li>/g,'<li>• ').replace(/<\/(li|h2)>/g,'\n</$1>'),'text/html').body.textContent;let ok=true;
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([d],{type:'text/plain'})})])}catch{try{await navigator.clipboard.writeText(d)}catch{ok=false}}
  $('copy').textContent=ok?'Copied':'Copying was blocked';setTimeout(()=>$('copy').textContent='Copy this list',2500)};
+/* the papers showing, so choosing a person first gives only theirs; the file is named after the person and year */
+const slug=s=>fold(s).replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'');
+$('bib').onclick=e=>{e.preventDefault();const l=groups().flatMap(x=>x[1]);
+ if(!l.length){$('bib').textContent='No papers to download';setTimeout(()=>$('bib').textContent='Download BibTeX',2500);return}
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([l.map(p=>p.raw).join('\n\n')+'\n'],{type:'application/x-bibtex;charset=utf-8'}));
+ a.href=u;a.download=[slug($('who').value),'papers',$('yr').value].filter(Boolean).join('-')+'.bib';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 /* the edit link works out the repository from the github.io address */
 const gh=/^([\w-]+)\.github\.io$/.exec(location.hostname);if(gh){$('edit').href=`https://github.com/${gh[1]}/${location.pathname.split('/')[1]||location.hostname}/edit/HEAD/papers.bib`;$('edit').hidden=false}
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.text()});
