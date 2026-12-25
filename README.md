@@ -1,50 +1,80 @@
 # Plasma group publications
 
-A publications page that the group keeps up to date together. Everyone sees the page; people you invite can change the list.
+The group's publications page: https://violet-dragon.github.io/Publication-tracker/
 
-## Set up (once)
+Anyone can read it and take a list of papers from it. People invited to this repository can change it.
 
-1. On GitHub, create a new **public** repository, for example `publications`.
-2. Click **uploading an existing file** and drag in everything from this folder. Commit.
-3. Check that `.github/workflows/check-papers.yml` arrived. Computers often hide folders that start with a dot. If it is missing, choose **Add file > Create new file**, type `.github/workflows/check-papers.yml` as the name, and paste in the contents of that file.
-4. **Settings > Pages**: under Branch choose `main` and `/ (root)`, then Save. After a few minutes the page is at `https://YOUR-NAME.github.io/publications/`.
-5. **Settings > Actions > General > Workflow permissions**: tick **Allow GitHub Actions to create and approve pull requests**, then Save.
-6. **Settings > Collaborators**: invite the group. Each person needs a free GitHub account.
+## Get a list of papers (no account needed)
 
-## Add a person
+**A group member's papers.** On **Publications**, choose the name under **Person**, and a year if you like. **Copy this list** is for Word or email. **Download BibTeX** saves the papers showing as a `.bib` file.
 
-1. On the page, open **People** and enter the name and ORCID iD, then press **Look up**.
-2. Press **Add**. GitHub opens with everything filled in; press **Create** there once.
+**Anyone's papers, also if they are not in the group.** On **People**, enter the name and ORCID iD and press **Look up**. Under **Get this list**:
 
-The person and all their papers that list MSSL are added after a few minutes. Nobody has to confirm papers one by one. To leave a wrong one out, untick it in the optional list first.
+1. Choose **MSSL papers** or **All papers**.
+2. If some are missing, open **Add missing papers** and paste BibTeX, for example from Google Scholar (tick the papers in your profile, then Export > BibTeX). Papers already in the list are not added twice.
+3. Press **Copy list** or **Download BibTeX**.
 
-**Suggest people** on the same tab lists MSSL authors who already publish with the members and work mostly on space plasma, the heliosphere or magnetospheres (at least half of their papers, by OpenAlex topic). Tick the ones in the group, or **Select all**, and press **Add**. Solar and planetary researchers can appear too, because the topics overlap.
+Nothing you do there is saved to the website. Check the list before you use it:
 
-**Update everyone's papers** on the same tab finds new papers for the whole group.
+- Papers that the publisher did not link to an ORCID iD or to MSSL can be missing.
+- Conference abstracts are only included if you tick them.
+- Entries have the title, authors, journal, year and DOI, but usually no volume or page numbers.
+- Google Scholar can shorten long author lists. These end in "et al.", so check that your name is still there.
 
-- Only people invited to the repository can do this. Issues must be switched on in the repository settings.
-- If something could not be checked, the GitHub issue stays open and says what to look at.
+## Ask to be added
+
+Look yourself up on **People** and press the **Add** button. GitHub opens with a request filled in; press **Create**. You need a free GitHub account. If you were not invited to this repository, an editor has to add you, so nothing changes straight away. You can also just send an editor your name and ORCID iD.
+
+## For editors
+
+### Add a person
+
+1. On **People**, enter the name and ORCID iD and press **Look up**.
+2. Under **Add to the website**, press the **Add** button. GitHub opens with everything filled in; press **Create** there once.
+
+The person and all their papers that list MSSL are added after a few minutes, and the request closes by itself. Nobody has to confirm papers one by one. To leave a wrong one out, untick it first. If something could not be checked, the request stays open and says what to look at.
+
+**Someone who was not invited sent a request?** It waits under **Issues** and changes nothing. Check the name and ORCID iD, add the person yourself as above, and close their request.
+
+**Suggest people** lists MSSL authors who already publish with the members and work mostly on space plasma, the heliosphere or magnetospheres (at least half of their papers, by OpenAlex topic). Tick the ones in the group, or **Select all**, and press **Add**. Solar and planetary researchers can appear too, because the topics overlap.
+
+**Update everyone's papers** finds and adds new papers for the whole group. Nothing runs on a schedule, so press it now and then.
+
+### Which papers are added
+
+- A paper is added if the person's own affiliation on it is MSSL.
 - Some publishers record only "University College London" although the paper prints MSSL. These count as MSSL if the person has other papers that name MSSL. They are in a list of their own, so they are easy to check.
 - Not added automatically: papers with no affiliation recorded, papers from another UCL department, and conference abstracts. **Look up** lists them, and ticking one adds it.
 - Not found at all: papers that carry neither the person's ORCID iD nor an MSSL affiliation in Crossref or OpenAlex. Add these by hand.
-- To remove a wrong paper for good, delete it from `papers.bib` and put its DOI in `ignored.txt`. Unticking a paper writes the DOI and that person's ORCID iD there, so co-authors are not affected.
 
-## Correct a paper, or add one by hand
+### Correct a paper, or add one by hand
 
 Click **Add or correct a paper** on the page, paste the BibTeX at the end of `papers.bib`, and commit. The page updates in a few minutes.
 
-Add `affil = {yes},` to an entry if the paper lists MSSL, or `affil = {no},` to keep it off the page.
+- Search the page for the title first. A paper that is pasted twice shows twice.
+- Add `affil = {yes},` to an entry if the paper lists MSSL, or `affil = {no},` to keep it off the normal list. Readers can still see it by switching off **MSSL affiliation only**.
+- To remove a wrong paper for good, delete it from `papers.bib` and put its DOI in `ignored.txt`. Unticking a paper writes the DOI and that person's ORCID iD there, so co-authors are not affected.
 
-## Find new papers
+### Edit the list of people
 
-**Actions > Check for new papers > Run workflow.** If it finds any, it opens a pull request called "New papers to confirm". Read it, remove any that are wrong, and click **Merge** to put them on the page. Nothing runs on a schedule.
+Add or change a line in `people.csv`: `First Last,0000-0000-0000-0000,2025-09-22,2029-09-30`. The dates are when they joined and when their membership ends, and can be left empty: `First Last,0000-0000-0000-0000,,`. Members' names are bold on the page. Updates stop looking for someone 18 months after their end date.
 
-- Put the DOI of a paper that is not yours in `ignored.txt` so it is not suggested again.
-- The run's summary also names papers with no recorded affiliation, for you to check.
-- Most arXiv-only papers are not in Crossref. Add those by hand.
+### Work on your own computer
 
-## Edit the list of people
+Run `git pull` before you change anything, because people and papers added on the website are saved on GitHub first. To try the page, run `python -m http.server 8000` in this folder and open http://localhost:8000.
 
-Add or change a line to `people.csv`: `First Last,0000-0000-0000-0000,2025-09-22,2029-09-30`. The dates are when they joined and when their membership ends, and can be left empty: `First Last,,,`. Members' names are bold on the page. The check stops looking for someone 18 months after their end date.
+The rules for which papers count are in both `index.html` and `add_papers.py`. Change both together.
+
+## Set up a copy (once)
+
+1. On GitHub, create a new **public** repository and add everything in this folder.
+2. Check that `add-papers.yml` and `check-papers.yml` arrived in `.github/workflows`. Computers often hide folders that start with a dot.
+3. **Settings > Pages**: under Branch choose `main` and `/ (root)`, then Save. After a few minutes the page is at `https://YOUR-NAME.github.io/YOUR-REPOSITORY/`.
+4. **Settings > General**: check that **Issues** is switched on.
+5. **Settings > Collaborators**: invite the editors. They can change every file here, so a few people are enough. Each needs a free GitHub account and has to accept the invitation.
 
 Everything here is public, including names, ORCID iDs and dates.
+
+## Extra: the older check
+
+**Actions > Check for new papers > Run workflow** searches Crossref only and opens a pull request for someone to confirm, instead of adding papers directly. **Update everyone's papers** does the same job with less work. To use the older check, first tick **Allow GitHub Actions to create and approve pull requests** in **Settings > Actions > General**.

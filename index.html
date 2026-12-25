@@ -30,19 +30,20 @@
 .new{border-left:4px solid var(--accent);padding:4px 0 4px 20px;margin:24px 0}.new h3{margin:18px 0 6px;font-size:17px}
 .new h2{font-size:26px;font-weight:700;border:0;display:block;margin:0 0 8px}
 .new label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin:8px 0}.new label input{width:18px;height:18px;min-height:0;padding:0;margin-top:4px;flex:none;accent-color:var(--accent)}
-#mates .confirm{position:sticky;bottom:0;background:var(--bg);padding:10px 0}.new .all{font-weight:600;border-bottom:1px solid var(--line);padding-bottom:8px}.new details{margin:16px 0}.new summary{cursor:pointer;font-weight:600}.confirm{margin:14px 0 6px}button:disabled{opacity:.5;cursor:default}.tools.two{grid-template-columns:1fr 1fr}
+#mates .confirm{position:sticky;bottom:0;background:var(--bg);padding:10px 0}.new .all{font-weight:600;border-bottom:1px solid var(--line);padding-bottom:8px}.new details{margin:16px 0}.new summary{cursor:pointer;font-weight:600}.confirm{margin:14px 0 6px}.new .panel h3{margin-top:0;font-size:20px}.new .pick{display:flex;flex-wrap:wrap;gap:0 28px;margin:0 0 12px}.new .panel ul{margin-top:8px}.new .panel h2{font-size:20px;margin:16px 0 4px}textarea{min-height:140px!important;margin:0 0 10px!important;font-family:ui-monospace,monospace!important;font-size:14px!important}button:disabled{opacity:.5;cursor:default}.tools.two{grid-template-columns:1fr 1fr}
 .people{list-style:none;padding:0}.people li{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;margin:0}.people button{margin-left:auto;min-height:36px;padding:4px 12px}
-.totop{font-size:15px;margin:4px 0 0}
+/* the round arrow that stays in the corner */
+#up{position:fixed;right:24px;bottom:24px;z-index:5;width:52px;height:52px;padding:0;border-radius:50%;background:var(--accent);border:2px solid var(--bg);color:#fff;font-size:24px;line-height:1;box-shadow:0 2px 10px #0004}
 h1.big{font-size:clamp(44px,6vw,72px);letter-spacing:-1px;margin:40px 0 20px}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif}
-.wrap{max-width:1200px;margin:auto;padding:36px 24px 64px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px}
+.wrap{max-width:1200px;margin:auto;padding:36px 24px 100px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px}
 h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1}h1{font-size:clamp(32px,5vw,44px);margin:0 0 12px}h2{font-size:40px;font-weight:400;display:inline-block;margin:30px 0 10px;padding-bottom:4px;border-bottom:3px solid var(--ink);scroll-margin-top:16px}
 #years{display:flex;flex-wrap:wrap;align-items:center;font-size:26px;margin:20px 0}
 #years button+button::before{content:'|';font-weight:700;margin:0 10px 0 4px;text-decoration:none;display:inline-block}
 button{font:inherit;color:var(--link);background:none;border:1px solid;border-radius:8px;min-height:44px;padding:8px 16px;font-weight:600;cursor:pointer}#years button{border:0;border-radius:0;color:var(--ink);padding:0;min-height:36px;font-weight:400;text-decoration:underline;text-underline-offset:6px}#years button:hover{color:var(--accent)}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}a{color:var(--link)}
-.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:0 0 14px}label{font-size:14px;font-weight:600}input,select{display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 12px;font:inherit;font-weight:400;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:8px}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:0 0 14px}label{font-size:14px;font-weight:600}input,select,textarea{display:block;width:100%;margin-top:4px;min-height:44px;padding:8px 12px;font:inherit;font-weight:400;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--soft);border-radius:8px}
 .acts{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}ul{margin:0;padding-left:20px}li{margin-bottom:10px;overflow-wrap:anywhere}.soft{color:var(--soft);font-size:15px}
 @media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr);gap:24px}.side{display:none}.top{flex-direction:column;align-items:stretch}.logo,.search{width:100%}.menu{justify-content:flex-start}.tools{grid-template-columns:1fr 1fr}.tools label:first-child,.tools.two label{grid-column:1/-1}#years{font-size:20px}h2{font-size:30px}}
 </style></head><body>
@@ -69,13 +70,14 @@ button{font:inherit;color:var(--link);background:none;border:1px solid;border-ra
 <div class="tools"><label>Search<input id="q" type="search" placeholder="Title, author, journal or DOI"></label><label>Person<select id="who"><option value="">Everyone</option></select></label><label>Year<select id="yr"><option value="">All years</option></select></label></div>
 <div id="chips" class="chips" aria-label="Active filters"></div>
 <div class="acts"><button id="copy">Copy this list</button><a id="bib" href="papers.bib" download>Download BibTeX</a><a id="edit" hidden>Add or correct a paper</a><span id="sum" class="soft" role="status" style="margin-left:auto">Loading…</span></div>
+<p class="soft" style="margin:14px 0 0">Not listed under Person? <a id="goget" href="#">Look up anyone's papers</a> and copy or download their list.</p>
 </div>
 <nav id="years" aria-label="Years"></nav>
 <div id="list"></div>
 </div>
 <!-- Tab 2: people. Adding someone opens a pre-filled GitHub issue; .github/workflows/add-papers.yml then finds and saves all their MSSL papers -->
 <div id="pane-new" role="tabpanel" hidden>
-<div class="panel"><p style="margin-top:0">Add someone once with their name and ORCID iD. All their papers that list MSSL are added for them. Anyone can look people up; adding them needs a GitHub account that was invited to this website.</p>
+<div class="panel"><p style="margin-top:0"><b>Get the list of someone's papers, or add them to the group.</b> Enter their name and ORCID iD. Anyone can get a list, without an account. Adding someone to this website needs a GitHub account that was invited to it.</p>
 <div class="tools two"><label>Name<input id="nname" placeholder="First Last" autocomplete="off"></label><label>ORCID iD<input id="norcid" placeholder="0000-0000-0000-0000" autocomplete="off"></label></div>
 <button id="check" class="primary">Look up</button> <span id="nerr" class="soft" role="alert"></span></div>
 <section id="new" class="new" hidden aria-live="polite"></section>
@@ -87,6 +89,7 @@ button{font:inherit;color:var(--link);background:none;border:1px solid;border-ra
 <p><button id="upall">Update everyone's papers</button> <span id="upmsg" class="soft" role="status">For editors: finds and adds anything new for the whole group.</span></p>
 </div>
 </main></div>
+<button id="up" title="Back to top" aria-label="Back to top">↑</button>
 <script>
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2010-\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").toLowerCase();
 const cleanDoi=s=>(String(s||'').match(/10\.\d{4,9}\/[^\s"<>{},;]+/)||[''])[0].replace(/[.)\]]+$/,'').toLowerCase();
@@ -112,7 +115,7 @@ function parseBib(t){const out=[];const re=/@(\w+)\s*\{/g;let m;
 const latin=s=>/[a-z]/i.test(s)?s.replace(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g,' ').replace(/\(\s*\)/g,' ').replace(/\s+/g,' ').trim():s;
 const nameKeys=new Map(),nameKey=s=>{let k=nameKeys.get(s);if(!k){const w=fold(latin(s)).replace(/[^\p{L}\s-]/gu,' ').trim().split(/\s+/);if(/^\p{L}-/u.test(w[0]))w[0]=w[0][0];nameKeys.set(s,k=[w[0],w[w.length-1]])}return k};
 function isBy(name,author){const[a,x]=nameKey(name),[b,y]=nameKey(author);if(!a||!b||x!==y||a[0]!==b[0])return false;const n=Math.min(a.length,b.length);return n<2||a===b||n>2&&(a.startsWith(b)||b.startsWith(a))}
-const cite=a=>{if(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(a)||/\b(team|collaboration|consortium|group)\b/i.test(a))return a.trim();const sf=/^(.+?),?\s+(Jr\.?|Sr\.?|II|III|IV)$/.exec(a.trim());if(sf&&/\s/.test(sf[1]))return cite(sf[1])+' '+sf[2];const w=a.trim().split(/\s+/);if(w.length<2)return a;let k=0;while(k<w.length-1&&/^(\p{Lu}\p{Ll}?\.?-?)+$/u.test(w[k])&&(w[k].includes('.')||w[k].length<3))k++;if(!k){k=w.length-1;while(k>1&&/^(de|di|del|della|la|le|van|von|der|den|el|al|mac)$/i.test(w[k-1]))k--}
+const cite=a=>{if(/^others$/i.test(a.trim()))return'et al.';if(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(a)||/\b(team|collaboration|consortium|group)\b/i.test(a))return a.trim();const sf=/^(.+?),?\s+(Jr\.?|Sr\.?|II|III|IV)$/.exec(a.trim());if(sf&&/\s/.test(sf[1]))return cite(sf[1])+' '+sf[2];const w=a.trim().split(/\s+/);if(w.length<2)return a;let k=0;while(k<w.length-1&&/^(\p{Lu}\p{Ll}?\.?-?)+$/u.test(w[k])&&(w[k].includes('.')||w[k].length<3))k++;if(!k){k=w.length-1;while(k>1&&/^(de|di|del|della|la|le|van|von|der|den|el|al|mac)$/i.test(w[k-1]))k--}
  return w.slice(k).join(' ')+' '+w.slice(0,k).map(x=>x.includes('.')?x.replace(/[^\p{L}-]/gu,''):x.split('-').map(y=>y[0]).join('-')).join('')};
 
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -124,11 +127,13 @@ function index(){const by=new Map();for(const m of people){const k=nameKey(m.nam
  for(const p of papers){p.who=new Set();p.bold=p.authors.map(a=>{const l=(by.get(nameKey(a)[1])||[]).filter(m=>isBy(m.name,a));l.forEach(m=>p.who.add(m.name));return l.length>0});
   p.txt=fold([p.title,p.authors.join(' '),p.authors.map(cite).join(' '),p.venue,p.doi,p.year].join(' '))}}
 const parsePeople=t=>t.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).map(l=>l.split(',').map(x=>x.trim().replace(/^"|"$/g,''))).filter(c=>c[0]).map(([name,orcid,from,until])=>({name,orcid,from,until})).sort((a,b)=>(nameKey(a.name)[1]||'').localeCompare(nameKey(b.name)[1]||'')||a.name.localeCompare(b.name));
-function groups(){const q=fold($('q').value).replace(/https?:\/\/(dx\.)?doi\.org\//g,'').split(/\s+/).filter(Boolean),n=$('who').value,g=new Map();
- papers.filter(p=>p.title&&(!rules.affil||p.affil!=='no')&&q.every(w=>p.txt.includes(w))&&(!n||p.who.has(n))).sort((a,b)=>cite(a.authors[0]||'').localeCompare(cite(b.authors[0]||''))).forEach(p=>{const k=p.type==='thesis'?'PhD theses':p.year?String(p.year):'Undated';g.has(k)||g.set(k,[]);g.get(k).push(p)});
- const o=k=>/^\d/.test(k)?-k:k==='Undated'?1:2,y=$('yr').value;return[...g].filter(([k])=>!y||k===y).sort((a,b)=>o(a[0])-o(b[0]))}
+/* papers put under their year, newest first */
+function grouped(l){const g=new Map();[...l].sort((a,b)=>cite(a.authors[0]||'').localeCompare(cite(b.authors[0]||''))).forEach(p=>{const k=/^(thesis|dissertation)$/.test(p.type)?'PhD theses':p.year?String(p.year):'Undated';g.has(k)||g.set(k,[]);g.get(k).push(p)});
+ const o=k=>/^\d/.test(k)?-k:k==='Undated'?1:2;return[...g].sort((a,b)=>o(a[0])-o(b[0]))}
+function groups(){const q=fold($('q').value).replace(/https?:\/\/(dx\.)?doi\.org\//g,'').split(/\s+/).filter(Boolean),n=$('who').value,y=$('yr').value;
+ return grouped(papers.filter(p=>p.title&&(!rules.affil||p.affil!=='no')&&q.every(w=>p.txt.includes(w))&&(!n||p.who.has(n)))).filter(([k])=>!y||k===y)}
 const line=p=>[p.authors.map((x,i)=>p.bold[i]?`<b>${esc(cite(x))}</b>`:esc(cite(x))).join(', '),esc(p.title),esc(p.venue),p.doi?`<a href="https://doi.org/${esc(encodeURI(p.doi))}">${esc(p.doi)}</a>`:p.url?`<a href="${esc(p.url)}">${esc(p.url.replace(/^https?:\/\//i,''))}</a>`:''].filter(Boolean).join(', ');
-const htmlOf=(g,top)=>g.map(([k,l])=>`<h2 data-y="${esc(k)}">${esc(k)}</h2><ul>${l.map(p=>`<li>${line(p)}</li>`).join('')}</ul>${top?'<p class="totop"><a href="#">Back to top ↑</a></p>':''}`).join('');
+const htmlOf=g=>g.map(([k,l])=>`<h2 data-y="${esc(k)}">${esc(k)}</h2><ul>${l.map(p=>`<li>${line(p)}</li>`).join('')}</ul>`).join('');
 /* one chip per active criterion; clicking a chip removes it, a dashed chip adds a removed rule back */
 function chips(){const q=$('q').value.trim(),n=$('who').value,y=$('yr').value,c=[];
  if(n)c.push(['person','Person: '+n,1]);if(y)c.push(['yr','Year: '+y,1]);if(q)c.push(['q','Search: '+q,1]);
@@ -136,21 +141,31 @@ function chips(){const q=$('q').value.trim(),n=$('who').value,y=$('yr').value,c=
  $('chips').innerHTML=c.map(([k,t,on])=>`<button class="${on?'chip':'add'}" data-x="${k}">${esc(t)}</button>`).join('')}
 $('chips').onclick=e=>{const k=e.target.dataset.x;if(!k)return;
  if(k==='person')$('who').value='';else if(k==='yr')$('yr').value='';else if(k==='q')$('q').value='';else rules[k]=!rules[k];draw()};
-function draw(){chips();const g=groups(),n=g.reduce((a,x)=>a+x[1].length,0),bad=papers.filter(p=>!p.title).length;$('list').innerHTML=htmlOf(g,1)||'<p>No papers match.</p>';$('years').innerHTML=g.map(([k])=>`<button data-go="${esc(k)}">${esc(k)}</button>`).join('');$('sum').textContent=n+(n===1?' paper':' papers')+(bad?`. ${bad} entries in papers.bib have no title and are not shown.`:'')}
+function draw(){chips();const g=groups(),n=g.reduce((a,x)=>a+x[1].length,0),bad=papers.filter(p=>!p.title).length;$('list').innerHTML=htmlOf(g)||'<p>No papers match.</p>';$('years').innerHTML=g.map(([k])=>`<button data-go="${esc(k)}">${esc(k)}</button>`).join('');$('sum').textContent=n+(n===1?' paper':' papers')+(bad?`. ${bad} entries in papers.bib have no title and are not shown.`:'')}
 $('years').onclick=e=>{const y=e.target.dataset.go;if(y)[...document.querySelectorAll('[data-y]')].find(x=>x.dataset.y===y)?.scrollIntoView()};
 let typing;$('q').oninput=()=>{clearTimeout(typing);typing=setTimeout(draw,120)};$('who').oninput=$('yr').oninput=draw;
 /* tabs: show one pane at a time */
 const tab=t=>['pub','new'].forEach(x=>{$('pane-'+x).hidden=x!==t;$('tab-'+x).setAttribute('aria-selected',x===t)});
+$('up').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 $('tab-pub').onclick=()=>tab('pub');$('tab-new').onclick=()=>tab('new');
-$('copy').onclick=async()=>{const g=groups(),h=htmlOf(g).replace(/ data-y="[^"]*"/g,''),d=new DOMParser().parseFromString(h.replace(/<li>/g,'<li>• ').replace(/<\/(li|h2)>/g,'\n</$1>'),'text/html').body.textContent;let ok=true;
+const flash=(b,s,back)=>{b.textContent=s;setTimeout(()=>b.textContent=back,2500)};
+async function copyList(g,b,back){const h=htmlOf(g).replace(/ data-y="[^"]*"/g,''),d=new DOMParser().parseFromString(h.replace(/<li>/g,'<li>• ').replace(/<\/(li|h2)>/g,'\n</$1>'),'text/html').body.textContent;let ok=true;
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([d],{type:'text/plain'})})])}catch{try{await navigator.clipboard.writeText(d)}catch{ok=false}}
- $('copy').textContent=ok?'Copied':'Copying was blocked';setTimeout(()=>$('copy').textContent='Copy this list',2500)};
-/* the papers showing, so choosing a person first gives only theirs; the file is named after the person and year */
+ flash(b,ok?'Copied':'Copying was blocked',back)}
+$('copy').onclick=()=>copyList(groups(),$('copy'),'Copy this list');
 const slug=s=>fold(s).replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'');
-$('bib').onclick=e=>{e.preventDefault();const l=groups().flatMap(x=>x[1]);
- if(!l.length){$('bib').textContent='No papers to download';setTimeout(()=>$('bib').textContent='Download BibTeX',2500);return}
- const a=document.createElement('a'),u=URL.createObjectURL(new Blob([l.map(p=>p.raw).join('\n\n')+'\n'],{type:'application/x-bibtex;charset=utf-8'}));
- a.href=u;a.download=[slug($('who').value),'papers',$('yr').value].filter(Boolean).join('-')+'.bib';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+/* a BibTeX entry for a paper that has none yet */
+const toBib=p=>{const c=s=>String(s||'').replace(/[{}\\]/g,''),kind=/^(thesis|dissertation)$/.test(p.type)?'phdthesis':p.type==='proceedings-article'||p.type==='conference'?'inproceedings':/^((journal-)?article|journal|review|letter)$/.test(p.type)&&!isPreprint(p)?'article':'misc',at={phdthesis:'school',inproceedings:'booktitle'}[kind]||'journal';
+ return`@${kind}{${slug(p.doi||p.title).slice(0,60)},\n`+[['title',c(p.title)],['author',p.authors.map(a=>/ and /i.test(a)?`{${c(a)}}`:c(a)).join(' and ')],[at,c(p.venue)],['year',p.year],['doi',p.doi],['url',p.doi?'':p.url]].filter(x=>x[1]).map(([k,v])=>`  ${k} = {${v}},\n`).join('')+'}'};
+/* one file: signs that LaTeX would trip over are escaped, and no two entries share a key */
+function bibText(l){const used=new Set();return l.map(p=>(p.raw||toBib(p)).split('\n').map(x=>/^\s*(url|doi|eprint|@)/i.test(x)?x:x.replace(/(?<!\\)[&%#]/g,'\\$&')).join('\n')
+  .replace(/^(@\w+\s*\{\s*)([^,\s]*)/,(_,a,k)=>{let n=k||'paper',i=2;while(used.has(n.toLowerCase()))n=(k||'paper')+'-'+i++;used.add(n.toLowerCase());return a+n})).join('\n\n')+'\n'}
+function saveBib(l,name,b){if(!l.length)return flash(b,'No papers to download','Download BibTeX');
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([bibText(l)],{type:'application/x-bibtex;charset=utf-8'}));
+ a.href=u;a.download=name+'.bib';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+/* the papers showing, so choosing a person first gives only theirs; the file is named after the person and year */
+$('bib').onclick=e=>{e.preventDefault();saveBib(groups().flatMap(x=>x[1]),[slug($('who').value),'papers',$('yr').value].filter(Boolean).join('-'),$('bib'))};
+$('goget').onclick=e=>{e.preventDefault();tab('new');$('nname').focus()};
 /* the edit link works out the repository from the github.io address */
 const gh=/^([\w-]+)\.github\.io$/.exec(location.hostname);if(gh){$('edit').href=`https://github.com/${gh[1]}/${location.pathname.split('/')[1]||location.hostname}/edit/HEAD/papers.bib`;$('edit').hidden=false}
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.text()});
@@ -158,7 +173,7 @@ const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);retur
 /* ---- Add a person: their papers from Crossref + OpenAlex, minus papers.bib and ignored.txt ---- */
 const REPO=gh?`${gh[1]}/${location.pathname.split('/')[1]||location.hostname}`:'Violet-Dragon/Publication-tracker'; /* the second one is used when testing on localhost */
 let ignoredText='',found=new Map(),person=null,onSite=0,siteMssl=0,elsewhere=0;
-const strip=s=>String(s||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const strip=s=>String(s||'').replace(/<[^>]+>/g,'').replace(/&(amp|lt|gt|quot|apos|nbsp|#39);/g,(_,k)=>({amp:'&',lt:'<',gt:'>',quot:'"',nbsp:' '})[k]||"'").replace(/\s+/g,' ').trim();
 const MSSL=/mullard\s+space|\bmssl\b|space (and|&) climate physics|holmbury|\bdorking\b|rh5\s*6nt/i,UCL=/university college london|\bucl\b/i;
 /* some publishers send Crossref only "University College London" although the paper prints MSSL */
 const BARE=/^\W*(university college london|ucl)(\W+(ucl|university of london|london|england|uk|u\.k|gb|united kingdom))*\W*$/i;
@@ -204,6 +219,38 @@ function sort(lists){const shown=papers.filter(p=>p.affil!=='no'),hid=papers.fil
  for(const[k,x]of byKey){if(x.affil==='bare'&&has){x.affil='yes';x.bare=true}
   if(x.affil==='no'||x.affil!=='yes'&&(hD.has(x.doi)||hT.has(titleKey(x.title)))){elsewhere++;continue}x.on=kindOf(x)==='main';found.set(k,x)}
  for(const k of found.keys())site.delete(k);onSite=site.size;siteMssl=siteYes.size}
+/* ---- Get this list: every paper found for the person, also those already on the website. Nothing here is saved or sent ---- */
+let got={items:[],scope:'mssl'};
+function collect(lists){const ign=ignoredFor(person.orcid),long=t=>t.length>25,at=new Map(),m=new Map(),seen=new Map(),all=lists.flat(),has=all.some(x=>x.affil==='yes');
+ for(const p of papers)if(p.title)for(const k of[p.doi,long(titleKey(p.title))&&titleKey(p.title)])if(k&&(!at.has(k)||at.get(k).affil==='no'))at.set(k,p);
+ for(const x of all){if(!x.title||ign.has(x.doi))continue;const t=titleKey(x.title),k=long(t)?t:x.doi||t,o=m.get(k);if(!o){m.set(k,x);continue}
+  m.set(k,{...(score(x)>score(o)?x:o),affil:rank[x.affil]>rank[o.affil]?x.affil:o.affil})}
+ const items=[],put=(p,o)=>{const i={...p,bold:p.authors.map(a=>isBy(person.name,a)),tk:titleKey(p.title),...o};items.push(i);return i};
+ for(const[k,x]of m){const s=at.get(x.doi)||at.get(k),p=s&&!(isPreprint(s)&&!isPreprint(x))?s:null,abs=isAbstract(x)&&!p,mssl=(x.affil==='yes'||x.affil==='bare'&&has)&&!!x.doi&&!abs;
+  if(p&&seen.has(p)){if(mssl)seen.get(p).mssl=true;continue}
+  if(!mssl&&/peer-review|dataset|component|paratext|supplementary|grant/.test(x.type))continue;
+  const i=put(p||x,{mssl,abs,f:found.get(k)});if(s)seen.set(s,i)}
+ /* a member's papers that were added by hand count too */
+ for(const n of people.filter(q=>oid(q.orcid)===person.orcid).map(q=>q.name))for(const p of papers)if(p.title&&p.who.has(n)){const i=seen.get(p);if(!i)seen.set(p,put(p,{mssl:p.affil!=='no'}));else if(p.affil!=='no')i.mssl=true}
+ got={items,scope:items.some(i=>i.mssl)?'mssl':'all'}}
+/* the ticks further down count here as well */
+const picked=(s=got.scope)=>got.items.filter(({f,abs,mssl})=>abs?!!(f&&f.on):f&&kindOf(f)==='main'&&!f.on?false:s==='all'||mssl||!!(f&&f.on));
+function addPasted(text){const l=parseBib(text).filter(p=>p.title&&p.authors.length);let n=0,dup=0,cut=0;if(!l.length)return'No BibTeX found. It should start with @article or similar.';
+ for(const p of l){const tk=titleKey(p.title),short=/^others$/i.test(p.authors[p.authors.length-1]),raw=p.raw.replace(/^[ \t]*affil\s*=.*\n?/gmi,''),o=got.items.find(i=>p.doi&&i.doi===p.doi||i.tk===tk&&(tk.length>25||i.year===p.year));
+  if(o){dup++;if(isPreprint(o)&&p.venue&&!isPreprint(p))Object.assign(o,{venue:p.venue,year:p.year||o.year,type:p.type,doi:p.doi,url:p.url},short?{raw:''}:{raw,authors:p.authors,bold:p.authors.map(a=>isBy(person.name,a))});continue}
+  if(short)cut++;n++;got.items.push({...p,raw,tk,mssl:false,bold:p.authors.map(a=>isBy(person.name,a))})}
+ got.scope='all';return`${n} added${dup?`, ${dup} already in the list`:''}.${cut?` ${cut} end${cut===1?'s':''} in “et al.” because the author list was shortened.`:''}`}
+const GET=`<div class="panel"><h3>Get this list</h3><div class="pick"><label><input type="radio" name="scope" value="mssl"><span>MSSL papers (<span id="nmssl"></span>)</span></label><label><input type="radio" name="scope" value="all"><span>All papers (<span id="nall"></span>)</span></label></div>
+<div class="acts"><button id="gcopy" class="primary">Copy list</button><button id="gbib">Download BibTeX</button></div>
+<p class="soft">No account needed, and nothing is added to the website. Check the list before you use it: papers can be missing from the public records.</p>
+<details><summary>Add missing papers, for example from Google Scholar</summary><p class="soft">In your Google Scholar profile, tick the papers, choose Export, then BibTeX, and paste the text here. Papers already in the list are not added twice. The text stays in this browser tab.</p>
+<textarea id="paste" aria-label="BibTeX to add" spellcheck="false" placeholder="@article{…"></textarea><button id="merge">Add to my list</button> <span id="pmsg" class="soft" role="status" style="margin-left:8px"></span></details>
+<details id="gsee"><summary>See the list</summary><div id="glist"></div></details></div>`;
+function drawGet(){$('nmssl').textContent=picked('mssl').length;$('nall').textContent=picked('all').length;const l=picked(),none=!l.length;$('gcopy').disabled=$('gbib').disabled=none;
+ for(const r of document.querySelectorAll('input[name=scope]'))r.checked=r.value===got.scope;$('glist').innerHTML=none?'<p>No papers yet.</p>':htmlOf(grouped(l)).replace(/ data-y="[^"]*"/g,'')}
+function wireGet(){$('gcopy').onclick=()=>copyList(grouped(picked()),$('gcopy'),'Copy list');
+ $('gbib').onclick=()=>saveBib(grouped(picked()).flatMap(x=>x[1]).map(p=>p.raw?{...p,raw:p.raw.replace(/^[ \t]*affil\s*=.*\n?/gmi,'')}:p),`${slug(person.name)}-${got.scope==='all'?'all':'mssl'}-papers`,$('gbib'));
+ $('merge').onclick=()=>{const m=addPasted($('paste').value);$('pmsg').textContent=m;if(!/^No BibTeX/.test(m))$('paste').value='';drawGet()};drawGet()}
 const isMember=()=>people.some(m=>oid(m.orcid)===person.orcid);
 /* the Action looks the papers up itself, so only the person and any exceptions are sent */
 const issueUrl=(who,body)=>`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('Add papers: '+who)}&body=${encodeURIComponent(body)}`;
@@ -212,15 +259,14 @@ function drawNew(msg){const box=$('new'),xs=[...found.values()].sort((a,b)=>b.ye
  const row=x=>`<label>${x.doi?`<input type="checkbox" data-k="${esc(x.key)}"${x.on?' checked':''}>`:''}<span>${x.authors.map(n=>isBy(person.name,n)?`<b>${esc(cite(n))}</b>`:esc(cite(n))).join(', ')}, ${esc(x.title)}${x.venue?', '+esc(x.venue):''}${x.year?', '+x.year:''}${x.doi?`, <a href="https://doi.org/${esc(encodeURI(x.doi))}" target="_blank" rel="noopener">${esc(x.doi)}</a>`:''}</span></label>`;
  const fold2=(l,h)=>{return l.length?`<details><summary>${h} (${l.length})</summary>${l.map(row).join('')}</details>`:''};
  const mssl=siteMssl+xs.filter(x=>x.affil==='yes').length,can=isMember()||mssl>0;
- box.innerHTML=`<h2>${esc(person.name)}</h2>`+(msg?`<p><b>${esc(msg)}</b></p>`:'')
+ box.innerHTML=`<h2>${esc(person.name)}</h2>`+(msg?`<p><b>${esc(msg)}</b></p>`:'')+GET+'<h3>Add to the website</h3>'
   +(mssl?`<p>${main.length} new MSSL paper${main.length===1?'':'s'} to add.${onSite?` ${onSite} already on the website.`:''}${elsewhere?` ${elsewhere} left out because they list another affiliation.`:''}</p>`:'<p>No paper by this person is recorded as listing MSSL, so there is nothing to add automatically.</p>')
-  +(can?'<div class="acts confirm"><button id="ok" class="primary"></button></div><p class="soft">'+EDITORS+'</p>':'')
-  +fold2(main.filter(x=>!x.bare),'Optional: see the papers, and untick any that are wrong')+fold2(main.filter(x=>x.bare),'Optional: papers where the record only says “University College London”. Counted as MSSL')
+  +(can?'<div class="acts confirm"><button id="ok"></button></div><p class="soft">'+EDITORS+'</p>':'')
+  +fold2(main.filter(x=>!x.bare),'Optional: see the new papers. Untick a wrong one to leave it out here and in the list above')+fold2(main.filter(x=>x.bare),'Optional: papers where the record only says “University College London”. Counted as MSSL')
   +fold2(of('unknown'),'Not added: no affiliation recorded')+fold2(of('dept'),'Not added: UCL, but MSSL is not named')+fold2(of('abstract'),'Not added: conference abstracts')+fold2(of('nodoi'),'Not added: no DOI');
- if(!can)return;
- const add=()=>xs.filter(x=>x.on&&kindOf(x)!=='main').map(x=>x.doi),skip=()=>main.filter(x=>!x.on).map(x=>x.doi);
- const label=()=>{const n=xs.filter(x=>x.on).length,p=n===1?'1 paper':`all ${n} papers`;$('ok').textContent=isMember()?(n?`Add ${p}`:skip().length?'Save my choices':'Nothing new to add'):n?`Add ${person.name} and ${p}`:`Add ${person.name}`;$('ok').disabled=isMember()&&!n&&!skip().length};label();
- box.onchange=e=>{const x=found.get(e.target.dataset.k);if(x){x.on=e.target.checked;label()}};
+ wireGet();const add=()=>xs.filter(x=>x.on&&kindOf(x)!=='main').map(x=>x.doi),skip=()=>main.filter(x=>!x.on).map(x=>x.doi);
+ const label=()=>{if(!can)return;const n=xs.filter(x=>x.on).length,p=n===1?'1 paper':`all ${n} papers`;$('ok').textContent=isMember()?(n?`Add ${p}`:skip().length?'Save my choices':'Nothing new to add'):n?`Add ${person.name} and ${p}`:`Add ${person.name}`;$('ok').disabled=isMember()&&!n&&!skip().length};label();
+ box.onchange=e=>{if(e.target.name==='scope'){got.scope=e.target.value;return drawGet()}const x=found.get(e.target.dataset.k);if(x){x.on=e.target.checked;label();drawGet()}};if(!can)return;
  $('ok').onclick=()=>{const u=issueUrl(person.name,`name: ${person.name}\norcid: ${person.orcid}\n\nadd:\n${add().join('\n')}\n\nskip:\n${skip().join('\n')}\n`);
   $('nerr').textContent=u.length>7000?'Too many changes to the ticks for one go. Change fewer and try again.':window.open(u,'_blank')?PRESS:BLOCKED}}
 function drawPeople(){$('plist').innerHTML='<ul class="people">'+people.map((m,i)=>`<li><b>${esc(m.name)}</b><span class="soft">${m.orcid?`<a href="https://orcid.org/${esc(m.orcid)}" target="_blank" rel="noopener">${esc(m.orcid)}</a>`:'no ORCID iD'} · ${papers.filter(p=>p.title&&p.affil!=='no'&&p.who.has(m.name)).length} on the website</span>${m.orcid?`<button data-i="${i}">Check for new</button>`:''}</li>`).join('')+'</ul>'}
@@ -264,7 +310,7 @@ $('check').onclick=async()=>{const name=latin(strip($('nname').value)),orcid=oid
   const names=[...new Set(lists.flat().map(x=>x.me).filter(Boolean))];
   if(byName)lists.push(byName);
   if(names.length&&!names.some(n=>isBy(name,n)))return err(`That ORCID iD belongs to ${names[0]}, not ${name}. If it is the same person, enter the name as it is on their papers.`);
-  person={name,orcid};sort(lists);drawNew(sources<2?`${r[0].status==='rejected'?'Crossref':'OpenAlex'} could not be reached, so some papers may be missing.`:partial||!byName?'One of the searches only answered in part, so some papers may be missing. Try again later.':'')
+  person={name,orcid};sort(lists);collect(lists);drawNew(sources<2?`${r[0].status==='rejected'?'Crossref':'OpenAlex'} could not be reached, so some papers may be missing.`:partial||!byName?'One of the searches only answered in part, so some papers may be missing. Try again later.':'')
  }catch(e){err('The search failed. Reload the page and try again.');console.error(e)}
  finally{$('check').disabled=false;$('check').textContent='Look up'}};
 
