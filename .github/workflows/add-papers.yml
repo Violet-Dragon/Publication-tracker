@@ -20,7 +20,7 @@ jobs:
       ISSUE: ${{ github.event.issue.number }}
       BRANCH: ${{ github.event.repository.default_branch }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Save the papers
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
