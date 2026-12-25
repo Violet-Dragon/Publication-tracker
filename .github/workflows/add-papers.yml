@@ -1,9 +1,14 @@
 name: Add people and their papers
 # Runs when someone presses Create on the issue that the website fills in.
 # Only the owner and invited collaborators can add papers; other issues are left alone.
+# It also runs by itself every Monday morning and updates everyone. Papers it is not sure
+# about go into a "Papers to check" issue. To run it now: Actions > this workflow > Run workflow.
 on:
   issues:
     types: [opened]
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
 permissions:
   contents: write
   issues: write
@@ -11,19 +16,22 @@ permissions:
 jobs:
   add:
     if: >-
-      startsWith(github.event.issue.title, 'Add papers:') &&
-      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+      github.event_name != 'issues' ||
+      (startsWith(github.event.issue.title, 'Add papers:') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association))
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       ISSUE: ${{ github.event.issue.number }}
-      BRANCH: ${{ github.event.repository.default_branch }}
+      WEEKLY: ${{ github.event_name != 'issues' }}
+      BRANCH: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v6
       - name: Save the papers
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          MESSAGE: ${{ github.event_name == 'issues' && format('Add papers (#{0})', github.event.issue.number) || 'Weekly update' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -31,10 +39,10 @@ jobs:
           for try in 1 2 3 4 5; do
             git fetch -q origin "$BRANCH"
             git reset -q --hard FETCH_HEAD
-            python3 add_papers.py "$RUNNER_TEMP/result.md"
-            git add papers.bib people.csv ignored.txt
+            python3 add_papers.py "$RUNNER_TEMP/result.md" "$RUNNER_TEMP/check.md"
+            git add papers.bib people.csv ignored.txt checked.txt
             if git diff --cached --quiet; then exit 0; fi
-            git commit -q -m "Add papers (#$ISSUE)"
+            git commit -q -m "$MESSAGE"
             if git push -q origin "HEAD:$BRANCH"; then exit 0; fi
             sleep $((try * 3))
           done
@@ -42,10 +50,18 @@ jobs:
       - name: Rebuild the website
         # Pages does not rebuild by itself after a commit made by an Action
         run: gh api -X POST "repos/$GH_REPO/pages/builds" || echo "Pages is not switched on yet."
+      - name: List the papers to check
+        if: env.WEEKLY == 'true'
+        run: |
+          cat "$RUNNER_TEMP/result.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ -s "$RUNNER_TEMP/check.md" ]; then
+            gh issue create --title "Papers to check, $(date +%F)" --body-file "$RUNNER_TEMP/check.md"
+          fi
       - name: Report back
+        if: env.WEEKLY != 'true'
         run: |
           gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/result.md"
           if ! grep -q "Needs a look" "$RUNNER_TEMP/result.md"; then gh issue close "$ISSUE"; fi
       - name: Report a failure
-        if: failure()
+        if: failure() && env.WEEKLY != 'true'
         run: gh issue comment "$ISSUE" --body "Something went wrong, so this may not have been saved. Details are in the Actions tab."

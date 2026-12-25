@@ -10,6 +10,9 @@ The same rules are in index.html: change both together.
 Python 3.8 or later, nothing else.
 
     python add_papers.py result.md     (result.md says what happened)
+
+Once a week the workflow runs it for everyone with WEEKLY=true, and nobody watching. Papers
+are then added as usual, and the doubtful ones are listed in check.md, a second file name.
 """
 import csv
 import datetime
@@ -35,6 +38,9 @@ ORCID = re.compile(r"\d{4}-\d{4}-\d{4}-\d{3}[\dXx]")
 PREPRINT_DOI = re.compile(r"10\.(48550|21203|22541|31223|2139)/")
 PREPRINT_VENUE = re.compile(r"arxiv|research square|essoar|preprint|egusphere|ssrn", re.I)
 ABSTRACT_DOI = re.compile(r"10\.5194/(egusphere-egu|epsc|egu)")
+NOT_PAPERS = re.compile(r"peer-review|dataset|component|paratext|supplementary|grant")
+WHY = {"unknown": "no affiliation is recorded", "dept": "it names UCL, but not MSSL",
+       "bare": "it only says University College London, and no other paper by this person names MSSL"}
 ABSTRACT_VENUE = re.compile(r"abstracts|general assembly|meeting", re.I)
 
 
@@ -107,13 +113,17 @@ def is_preprint(doi, venue):
     return bool(PREPRINT_DOI.match(doi) or PREPRINT_VENUE.search(venue or ""))
 
 
+def year_of(item):
+    return ((item.get("issued") or {}).get("date-parts") or [[None]])[0][0] or 0
+
+
 def from_crossref(orcid):
     out = []
     for i in fetch(f"https://api.crossref.org/works?filter=orcid:{orcid}&rows=1000")["message"]["items"]:
         me = next((a for a in i.get("author", []) if is_orcid(a.get("ORCID"), orcid)), {})
         out.append({"doi": i["DOI"].lower(), "title": (i.get("title") or [""])[0], "item": i, "type": i.get("type"),
                     "venue": (i.get("container-title") or [""])[0], "me": f"{me.get('given', '')} {me.get('family', '')}",
-                    "affil": verdict(x.get("name") for x in me.get("affiliation", []))})
+                    "year": year_of(i), "affil": verdict(x.get("name") for x in me.get("affiliation", []))})
     return out
 
 
@@ -126,7 +136,7 @@ def from_crossref_by_name(name):
             if (a.get("family") and not a.get("ORCID") and full_name_fits(name, f"{a.get('given', '')} {a['family']}")
                     and verdict(x.get("name") for x in a.get("affiliation", [])) == "yes"):
                 out.append({"doi": i["DOI"].lower(), "title": (i.get("title") or [""])[0], "item": i, "type": i.get("type"),
-                            "venue": (i.get("container-title") or [""])[0], "me": "", "affil": "yes"})
+                            "venue": (i.get("container-title") or [""])[0], "me": "", "year": year_of(i), "affil": "yes"})
                 break
     return out
 
@@ -139,7 +149,7 @@ def from_openalex(orcid, problems, name):
     out = []
     for page in range(1, 6):
         url = (f"https://api.openalex.org/works?filter=author.orcid:{orcid}&per-page=200&page={page}"
-               "&select=id,doi,display_name,type,primary_location,is_authors_truncated,authorships")
+               "&select=id,doi,display_name,type,publication_year,primary_location,is_authors_truncated,authorships")
         try:
             works = (retry(fetch, url))["results"]
         except Exception:
@@ -151,7 +161,7 @@ def from_openalex(orcid, problems, name):
             me = find_me(w, orcid)
             doi = DOI.search((w.get("doi") or "").lower())
             out.append({"doi": doi[0] if doi else "", "title": w.get("display_name") or "", "item": None,
-                        "type": w.get("type"), "venue": ((w.get("primary_location") or {}).get("source") or {}).get("display_name") or "",
+                        "year": w.get("publication_year") or 0, "type": w.get("type"), "venue": ((w.get("primary_location") or {}).get("source") or {}).get("display_name") or "",
                         "me": ((me or {}).get("author") or {}).get("display_name") or "",
                         # lists of papers carry only the first 100 authors
                         "cut": (w.get("id") or "").split("/")[-1] if not me and w.get("is_authors_truncated") else "",
@@ -176,7 +186,8 @@ def full_name_fits(a, b):
 
 
 def lookup(name, orcid, problems, known):
-    """This person's MSSL papers, one entry per paper even if it also has a preprint."""
+    """This person's MSSL papers, and the ones where the record leaves it open.
+    One entry per paper, even if it also has a preprint. None if nothing could be read."""
     works, reached = [], 0
     for source, function in (("Crossref", lambda: retry(from_crossref, orcid)),
                              ("OpenAlex", lambda: from_openalex(orcid, problems, name))):
@@ -217,8 +228,10 @@ def lookup(name, orcid, problems, known):
         affil = max(w["affil"], old["affil"] if old else "unknown", key=RANK.get)
         best[key] = {**(w if not old or score(w) > score(old) else old), "affil": affil}
     accept = {"yes", "bare"} if any(w["affil"] == "yes" for w in best.values()) else {"yes"}
-    return [w for w in best.values() if w["affil"] in accept and w["doi"]
-            and not ABSTRACT_DOI.match(w["doi"]) and not ABSTRACT_VENUE.search(w["venue"])]
+    papers = [w for w in best.values() if w["doi"]
+              and not ABSTRACT_DOI.match(w["doi"]) and not ABSTRACT_VENUE.search(w["venue"])]
+    return ([w for w in papers if w["affil"] in accept],
+            [w for w in papers if w["affil"] not in accept | {"no"} and not NOT_PAPERS.search(w["type"] or "")])
 
 
 def record(doi):
@@ -264,8 +277,38 @@ def append(path, text):
     path.write_text(old + "\n" + text.rstrip() + "\n", encoding="utf-8")
 
 
+def plain(text):
+    """Text from a publisher, made safe for a GitHub issue: no links, formatting or @mentions."""
+    return re.sub(r"([\\`*_\[\]<>~|])", r"\\\1", clean(text)).replace("@", "@\u200b").replace("#", "#\u200b")
+
+
+def check_list(added, doubtful):
+    """The issue for papers that a person should look at, or nothing."""
+    line = lambda w: (f"- **{' and '.join(plain(n) for n in w['names'])}**: {plain(w['title'][:250])}"
+                      + "".join(f", {plain(str(x)[:80])}" for x in (w["venue"], w["year"]) if x)
+                      + f". https://doi.org/{urllib.parse.quote(w['doi'])}")
+    out = []
+    if added:
+        out += ['### Added, but please check', "",
+                'The record only says "University College London", which counts as MSSL for these people. '
+                "If one is wrong, delete it from `papers.bib` and put its DOI in `ignored.txt`.", ""]
+        out += [line(w) for w in added[:70]]
+        if len(added) > 70:
+            out += [f"- and {len(added) - 70} more, see the newest change to `papers.bib`"]
+        out += [""]
+    if doubtful:
+        out += ["### Not added", "",
+                "To add one, open **People** on the website, press **Check for new** beside the name, open the "
+                "**Not added** lists, tick the paper and press **Add**. If it is not an MSSL paper, do nothing.", ""]
+        out += [line(w) + f" ({w['why']})" for w in doubtful] + [""]
+    if out:
+        out += ["Each paper is listed only once. Close this issue when you are done."]
+    return "\n".join(out)
+
+
 def main():
-    body = os.environ.get("ISSUE_BODY", "").replace("\r", "")
+    weekly = os.environ.get("WEEKLY") == "true"
+    body = "everyone" if weekly else os.environ.get("ISSUE_BODY", "").replace("\r", "")
     bib_file, people_file, ignored_file = (HERE / f for f in ("papers.bib", "people.csv", "ignored.txt"))
     with open(people_file, encoding="utf-8-sig", newline="") as f:
         members = [{k: (v or "").strip() for k, v in row.items() if k} for row in csv.DictReader(f)]
@@ -291,11 +334,17 @@ def main():
     skip = [d for d in skip if d not in known and not ignored.get(d, set()) & {"all", people[0][1]}]
 
     problems, wanted, new_people, already = [], {d: None for d in extra if d not in known}, [], 0
+    unsure, bare, read = {}, {}, 0
     member_ids = {m.get("orcid", "").upper() for m in members}
     for name, orcid in people:
-        works = lookup(name, orcid, problems, known)
-        if works is None:
+        result = lookup(name, orcid, problems, known)
+        if result is None:
             continue
+        works, doubtful = result
+        read += 1
+        for w in doubtful:
+            if not ignored.get(w["doi"], set()) & {"all", orcid}:
+                unsure.setdefault(w["doi"], {**w, "why": WHY[w["affil"]], "names": {}})["names"][name] = orcid
         if orcid not in member_ids:
             if not works and not extra:
                 problems.append(f"No paper by {name} lists MSSL, so {name} was not added.")
@@ -307,9 +356,16 @@ def main():
                 already += 1
             elif not ignored.get(w["doi"], set()) & {"all", orcid} and w["doi"] not in skip:
                 wanted[w["doi"]] = wanted.get(w["doi"]) or w["item"]
+                # one member's record that names MSSL settles it
+                mark = bare.setdefault(w["doi"], {**w, "names": {}, "sure": False})
+                mark["names"][name] = orcid
+                mark["sure"] = mark["sure"] or w["affil"] == "yes"
+
+    if weekly and people and not read:
+        sys.exit("Crossref and OpenAlex could not be reached. The next weekly run tries again.")
 
     details = records([d for d, item in wanted.items() if not item])
-    entries, failed, shown, replaced = [], [], 0, 0
+    entries, failed, shown, replaced, new_dois = [], [], 0, 0, set()
     for doi, item in wanted.items():
         try:
             item = item or details.get(doi) or record(doi)
@@ -320,6 +376,11 @@ def main():
             if same and same["preprint"] and published and same["doi"] != doi:
                 same.update(text=new + "\n", doi=doi, preprint=False, hidden=False)
                 replaced += 1
+                new_dois.add(doi)
+            elif same and same["hidden"] and weekly:
+                # someone may have hidden it on purpose, so only a person brings it back
+                if doi in bare:
+                    unsure[doi] = {**bare[doi], "why": "it is hidden in papers.bib with affil = {no}, but the record names MSSL or UCL"}
             elif same and same["hidden"]:
                 same["text"] = re.sub(r"(\baffil\s*=\s*[{\"]?)no\b", r"\1yes", same["text"], flags=re.I)
                 same["hidden"] = False
@@ -329,6 +390,7 @@ def main():
             else:
                 entries.append(new)
                 titles.add(key)
+                new_dois.add(doi)
         except Exception as e:
             print(f"{doi}: {e}")
             failed.append(doi)
@@ -355,6 +417,20 @@ def main():
         problems.append("Could not be looked up, so not added: " + ", ".join(failed))
     if problems:
         s += "\n\n**Needs a look**\n" + "\n".join(f"- {p}" for p in problems)
+    if weekly:
+        # Recent papers only: older ones are in the lists that Look up shows on the website
+        since, checked_file = datetime.date.today().year - 1, HERE / "checked.txt"
+        if not checked_file.exists():
+            checked_file.write_text("# Doubtful papers that the weekly update has already listed: DOI and ORCID iD.\n", encoding="utf-8")
+        listed = {line.strip() for line in checked_file.read_text(encoding="utf-8").splitlines()}
+        fresh = lambda w: any(f"{w['doi']} {o}" not in listed for o in w["names"].values())
+        added = [w for d, w in bare.items() if d in new_dois and not w["sure"]]
+        doubtful = [w for d, w in unsure.items() if d not in known | new_dois and w["year"] >= since and fresh(w)
+                    and ("hidden" in w["why"] or title_key(w["title"]) not in titles)]
+        doubtful = doubtful[:70]  # an issue has a size limit; the rest comes next week
+        if doubtful:
+            append(checked_file, "\n".join(f"{w['doi']} {o}" for w in doubtful for o in w["names"].values()))
+        Path(sys.argv[2]).write_text(check_list(added, doubtful), encoding="utf-8")
     Path(sys.argv[1]).write_text(s + "\n", encoding="utf-8")
     print(s)
 

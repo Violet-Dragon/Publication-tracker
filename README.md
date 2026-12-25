@@ -50,8 +50,23 @@ The person and all their papers that list MSSL are added after a few minutes, an
 
 ### Add a member's new papers
 
+**This happens by itself every Monday morning.** Members do not need an account and do not have to ask. What the update does depends on the person's affiliation in the public record:
+
+| The record says | The weekly update |
+|---|---|
+| MSSL | adds the paper |
+| Only "University College London" | adds it if the person has other papers that name MSSL, and asks an editor to check |
+| Nothing, or UCL without MSSL | does not add it, and asks an editor to check |
+| Another university | leaves it out |
+
+If there is anything to check, an issue called "Papers to check" opens under **Issues**, with a link to each paper and what to do. Each paper is listed once, and `checked.txt` remembers which. Papers that were not added are only listed if they are from this year or last year; **Look up** shows the older ones.
+
+To run the update now, open **Actions > Add people and their papers > Run workflow**. GitHub can switch the schedule off after 60 days without a change in this repository. The same page then has a button to switch it on again.
+
+To add papers without waiting for Monday:
+
 - **For one person:** on **People**, find them under **Group members** and press **Check for new**. If it finds any, press the **Add** button, then **Create** on GitHub.
-- **For the whole group:** press **Update everyone's papers**, then **Create** on GitHub. Nothing runs on a schedule, so do this about once a month.
+- **For the whole group:** press **Update everyone's papers**, then **Create** on GitHub. It adds the same papers as the weekly update, but does not make the list to check.
 
 Members who are not editors can press **Check for new** too. Their request waits under **Issues** until an editor does the same check and closes it.
 
