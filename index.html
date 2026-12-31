@@ -4,34 +4,57 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;600&display=swap">
 <style>
 /* Change these to restyle the page: light colour first, dark second */
-:root{color-scheme:light;--bg:light-dark(#fff,#170b10);--ink:light-dark(#1d1015,#f8ecf0);--soft:light-dark(#6a525b,#c3a7b1);--line:light-dark(#e6d7dd,#442833);--accent:light-dark(#7a2bc2,#c79bff);--link:light-dark(#1d1015,#f8ecf0)}
+:root{color-scheme:light;--bg:light-dark(#fff,#170b10);--ink:light-dark(#361a54,#f8ecf0);--soft:light-dark(#5f4a78,#c3a7b1);--line:light-dark(#ddbdff,#442833);--accent:light-dark(#993bff,#c79bff);--link:light-dark(#361a54,#f8ecf0)}
 /* Placeholder header and side menu: replace with the group's own logo and links */
 .ph{border:2px dashed var(--soft);color:var(--soft);display:grid;place-items:center;font-size:14px}
-.bar{background:light-dark(#f9f9f9,#1f1218);border-bottom:1px solid var(--line)}
+.bar{background:light-dark(#fcf9fc,#1f1218);border-bottom:1px solid var(--line)}
 .in{max-width:1200px;margin:auto;padding:0 24px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 24px}
 .logo{width:300px;height:90px}
 .search{width:300px;height:46px;background:var(--accent);color:#fff;border:0;justify-items:start;padding:0 16px;font-size:18px}
 .menu{display:flex;flex-wrap:wrap;gap:12px 36px;font-size:18px;margin-top:22px;justify-content:flex-end}
 .menu a,.sub a,.crumb a,.side a{color:var(--ink);text-decoration:none}
-.dept{font:600 clamp(26px,3vw,36px)/1.2 "Red Hat Display",system-ui,sans-serif;color:light-dark(#3a1060,#d9b8ff);margin:0;padding:28px 0 20px}
+.dept{font:600 clamp(26px,3vw,36px)/1.2 "Red Hat Display",system-ui,sans-serif;color:light-dark(#361a54,#d9b8ff);margin:0;padding:28px 0 20px}
 .sub{display:flex;flex-wrap:wrap;gap:12px 48px;font-size:18px}.sub a{padding-bottom:10px;border-bottom:5px solid transparent}.sub a.on{font-weight:600;border-color:var(--accent)}
 .side{border-left:2px solid var(--ink);padding:0 0 0 44px;align-self:start;display:grid;gap:40px;font-size:20px;margin-top:24px}.side a.on{font-weight:700}
 .crumb{font-weight:600;font-size:17px;margin:16px 0 40px}.crumb span{color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-size:15px}
 .chips button{min-height:34px;padding:4px 12px;border-radius:999px;font-weight:600}
-.chip{background:light-dark(#efe6f8,#2e1a3d);border-color:var(--accent)!important;color:var(--ink)}
+.chip{background:light-dark(#eedeff,#2e1a3d);border-color:var(--accent)!important;color:var(--ink)}
 .chip::after{content:' ×';font-weight:700}.add{border-style:dashed!important;color:var(--soft);font-weight:400!important}
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:0 0 20px}
 .tabs button{border:0;border-radius:0;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--soft);font-size:18px;padding:10px 18px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
-.panel{background:light-dark(#f7f3fa,#1f1218);border-radius:12px;padding:18px 20px;margin-bottom:8px}
+.panel{background:light-dark(#fcf9fc,#1f1218);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:18px 20px;margin-bottom:8px}
 .primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .new{border-left:4px solid var(--accent);padding:4px 0 4px 20px;margin:24px 0}.new h3{margin:18px 0 6px;font-size:17px}
 .new h2{font-size:26px;font-weight:700;border:0;display:block;margin:0 0 8px}
 .new label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin:8px 0}.new label input{width:18px;height:18px;min-height:0;padding:0;margin-top:4px;flex:none;accent-color:var(--accent)}
 #mates .confirm{position:sticky;bottom:0;background:var(--bg);padding:10px 0}.new .all{font-weight:600;border-bottom:1px solid var(--line);padding-bottom:8px}.new details{margin:16px 0}.new summary{cursor:pointer;font-weight:600}.confirm{margin:14px 0 6px}.new .panel h3{margin-top:0;font-size:20px}.new .pick{display:flex;flex-wrap:wrap;gap:0 28px;margin:0 0 12px}.new .panel ul{margin-top:8px}.new .panel h2{font-size:20px;margin:16px 0 4px}textarea{min-height:140px!important;margin:0 0 10px!important;font-family:ui-monospace,monospace!important;font-size:14px!important}button:disabled{opacity:.5;cursor:default}.tools.two{grid-template-columns:1fr 1fr}
-.people{list-style:none;padding:0}.people li{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;margin:0}.people button{margin-left:auto;min-height:36px;padding:4px 12px}
+#pane-new>h2,#plist h2{font-size:1.5rem;border-bottom-width:2px;margin:32px 0 8px}.people{list-style:none;padding:0}.people li{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;margin:0}.people .nm{min-height:36px;padding:4px 0;border:0;background:none;color:var(--ink);font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:4px}.people .ic{display:inline-flex;align-items:center;justify-content:center;width:40px;min-height:40px;padding:0;margin-left:auto}.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}.people .late{flex-basis:100%;margin:0}
+/* graphs under a looked-up profile */
+.views{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.views button{min-height:38px;padding:4px 14px}.views button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#170b10)}
+.flt{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 12px;align-items:center}.flt>span{font-size:14px;font-weight:600}.flt .views{margin:5px 0}.new .cur{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:14px;margin:4px 0 16px}.cur select{width:auto;max-width:100%;margin:0;min-height:36px;padding:4px 8px;font-size:14px}
+.mf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin:10px 0}.new .mf label{display:block;font-size:14px;font-weight:600;margin:0}.new .mf label input,.new .mf label select{width:100%;height:auto;min-height:42px;padding:6px 10px;margin:4px 0 0;font-size:15px}.mf .wide{grid-column:1/-1}.fsum{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 14px}.fsum button{min-height:36px;padding:4px 12px}@media(max-width:700px){.mf{grid-template-columns:minmax(0,1fr)}}
+/* tour: a bar that offers it, a ring around the thing being explained, and a card beside it */
+.tabrow{position:relative}#tour{position:absolute;right:0;top:4px;min-height:36px;padding:4px 14px;font-size:15px}
+.offer{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border:2px solid var(--accent);border-radius:12px;padding:10px 16px;margin:0 0 18px}.offer span{flex:1 1 260px}.offer button{min-height:38px;padding:4px 14px}
+#ring{position:fixed;z-index:20;border:3px solid var(--accent);border-radius:12px;box-shadow:0 0 0 9999px #0009;pointer-events:none}
+#card{position:fixed;margin:0;width:min(360px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:0 6px 30px #0006}#card::backdrop{background:transparent}#card h3{margin:0 0 6px;font-size:19px}#card p{margin:0 0 14px}#card .acts{gap:8px}#card button{min-height:40px;padding:4px 14px}
+.le{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start}#addsite{border:solid var(--line);border-width:1px 0;margin:20px 0;padding:16px 0 4px}.may{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 14px 28px;padding:8px 12px;border-left:3px solid var(--accent);font-size:15px}.may span{flex:1 1 300px;overflow-wrap:anywhere}.may button{min-height:36px;padding:4px 12px}/* graphs: a ring with a table, small rings for co-authors, and the box that shows on hover */
+/* the switch: off shows the pie chart, on shows bars for topics, badges for journals and one bar in segments for co-authors */
+.bars{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.bars th{width:42%;text-align:left;font-weight:400;padding:5px 14px 5px 0;line-height:1.3;overflow-wrap:anywhere}.bars td{padding:5px 0}.bars td:last-child{width:44px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.bars i{display:block;height:16px;min-width:3px;background:var(--accent);border-radius:0 4px 4px 0}.bars .rest i{background:var(--c5)}.bars .rest th{color:var(--soft)}.bars .hot{background:light-dark(#eedeff,#2e1a3d)}
+.badges{list-style:none;padding:0;margin:16px 0;display:flex;flex-wrap:wrap;gap:16px 12px}.badges li{margin:0;text-align:center;max-width:100%}.badges span{display:block;border:2px solid var(--accent);border-radius:10px;padding:6px 14px;font-weight:600;background:var(--bg)}.badges b{display:block;margin-top:4px;font-size:18px}.badges .rest span{border-color:var(--soft);color:var(--soft);font-weight:400}.badges .hot span{background:light-dark(#eedeff,#2e1a3d)}
+.gtop{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between}#glook{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:4px 2px;border:0;background:none;color:var(--ink);font-weight:600}#glook span{width:42px;height:24px;border-radius:12px;background:var(--soft);position:relative;flex:none}#glook span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff}#glook[aria-checked=true] span{background:var(--accent)}#glook[aria-checked=true] span::after{left:21px}@media(prefers-reduced-motion:no-preference){#glook span,#glook span::after{transition:.15s}}@media(forced-colors:active){#glook span{border:1px solid ButtonText}#glook span::after{background:ButtonText}}
+#gbars{position:relative;--c0:light-dark(#6420a8,#e6d0ff);--c1:light-dark(#8d35ea,#ca9fff);--c2:light-dark(#ad6bff,#ad6bff);--c3:light-dark(#ca9fff,#8d35ea);--c4:light-dark(#e6d0ff,#6420a8);--c5:light-dark(#bcb9bf,#6d6a70);--gap:light-dark(#fcf9fc,#1f1218)}
+.ringrow{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:14px 0}.ringrow svg{width:300px;max-width:100%;height:auto;flex:none}.ring{stroke:var(--gap);stroke-width:3;transform-origin:150px 150px}.ring.hot{transform:scale(1.05)}
+.lg{border-collapse:collapse;flex:1 1 320px;font-size:16px}.lg th,.lg td{padding:7px 8px;border-bottom:1px solid var(--line)}.lg th{text-align:left;font-weight:400;overflow-wrap:anywhere}.lg td{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.lg td+td{font-weight:400;color:var(--soft)}.lg button{min-height:32px;padding:2px 10px;margin-left:8px;font-size:14px}.lg .sub2 th{padding-left:32px;color:var(--soft)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:10px;vertical-align:-2px}.lg .hot{background:light-dark(#eedeff,#2e1a3d)}
+.seg{display:flex;gap:3px;height:44px;margin:16px 0 6px;border-radius:8px;overflow:hidden}.seg i{flex:1 1 0;min-width:4px}.seg .hot{filter:brightness(1.12)}.seg+.lg{width:100%}
+#gtip{position:absolute;z-index:3;width:max-content;max-width:270px;background:#361a54;color:#fff;border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.45;pointer-events:none;white-space:pre-line}#gtip b{display:block}@media(prefers-reduced-motion:no-preference){.ring{transition:transform .15s}}
+.leb{display:flex;gap:6px}.leb button{min-height:36px;min-width:38px;padding:2px 10px}@media(max-width:700px){.le,.flt{grid-template-columns:minmax(0,1fr)}}
+.ed{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.edr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.edr input{margin:0}.edr button{min-height:38px;padding:4px 12px}.edr details{grid-column:1/-1;margin:2px 0!important;font-size:15px}.edr.off input{text-decoration:line-through;color:var(--soft)}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:4px 14px;align-items:center;padding:6px 0}.mv select{margin:0;font-size:14px;min-height:38px;padding:4px 8px}@media(max-width:700px){.mv{grid-template-columns:minmax(0,1fr)}}
 /* the round arrow that stays in the corner */
 #up{position:fixed;right:24px;bottom:24px;z-index:5;width:52px;height:52px;padding:0;border-radius:50%;background:var(--accent);border:2px solid var(--bg);color:#fff;font-size:24px;line-height:1;box-shadow:0 2px 10px #0004}
 h1.big{font-size:clamp(44px,6vw,72px);letter-spacing:-1px;margin:40px 0 20px}
@@ -63,32 +86,32 @@ button{font:inherit;color:var(--link);background:none;border:1px solid;border-ra
 <nav class="side" aria-label="Group"><a href="#">What is Space Plasma?</a><a href="#">Research</a><a href="#">Missions</a><a href="#">Meetings</a><a href="#" class="on">Publications</a></nav>
 <main><div class="crumb"><a href="#">Faculty name</a> › … › <a href="#">Solar System</a> › <a href="#">Space Plasma Physics</a> › <span>Publications</span></div>
 <h1 class="big">Publications</h1>
-<div class="tabs" role="tablist"><button role="tab" id="tab-pub" aria-selected="true">Publications</button><button role="tab" id="tab-new" aria-selected="false">People</button></div>
+<div id="offer1" class="offer" hidden></div>
+<div class="tabrow"><button id="tour">Tour</button><div class="tabs" role="tablist"><button role="tab" id="tab-pub" aria-selected="true">Publications</button><button role="tab" id="tab-new" aria-selected="false">People</button></div></div>
 <!-- Tab 1: the confirmed list (papers.bib) -->
 <div id="pane-pub" role="tabpanel">
 <div class="panel">
 <div class="tools"><label>Search<input id="q" type="search" placeholder="Title, author, journal or DOI"></label><label>Person<select id="who"><option value="">Everyone</option></select></label><label>Year<select id="yr"><option value="">All years</option></select></label></div>
 <div id="chips" class="chips" aria-label="Active filters"></div>
 <div class="acts"><button id="copy">Copy this list</button><a id="bib" href="papers.bib" download>Download BibTeX</a><a id="edit" hidden>Add or correct a paper</a><span id="sum" class="soft" role="status" style="margin-left:auto">Loading…</span></div>
-<p class="soft" style="margin:14px 0 0">Not listed under Person? <a id="goget" href="#">Look up anyone's papers</a> and copy or download their list.</p>
 </div>
 <nav id="years" aria-label="Years"></nav>
 <div id="list"></div>
 </div>
 <!-- Tab 2: people. Adding someone opens a pre-filled GitHub issue; .github/workflows/add-papers.yml then finds and saves all their MSSL papers -->
 <div id="pane-new" role="tabpanel" hidden>
-<div class="panel"><p style="margin-top:0"><b>Get the list of someone's papers, or add them to the group.</b> Enter their name and ORCID iD. Anyone can get a list, without an account. Adding someone to this website needs a GitHub account that was invited to it.</p>
-<div class="tools two"><label>Name<input id="nname" placeholder="First Last" autocomplete="off"></label><label>ORCID iD<input id="norcid" placeholder="0000-0000-0000-0000" autocomplete="off"></label></div>
+<div class="panel"><div class="tools two"><label>Name<input id="nname" placeholder="First Last" autocomplete="off"></label><label>ORCID iD<input id="norcid" placeholder="0000-0000-0000-0000" autocomplete="off"></label></div>
 <button id="check" class="primary">Look up</button> <span id="nerr" class="soft" role="alert"></span></div>
 <section id="new" class="new" hidden aria-live="polite"></section>
-<div class="panel"><p style="margin-top:0">Or let the website suggest people: MSSL authors in space plasma and heliospheric physics who already publish with the members below.</p>
-<button id="find">Suggest people</button> <span id="ferr" class="soft" role="status"></span></div>
+<div class="panel"><button id="find">Suggest people</button> <span id="ferr" class="soft" role="status"></span></div>
 <section id="mates" class="new" hidden aria-live="polite"></section>
 <h2>Group members</h2>
+<p><button id="upall" title="For editors: opens GitHub, press Create there">Update everyone's papers</button> <span id="upmsg" class="soft" role="status"></span></p>
 <div id="plist"></div>
-<p><button id="upall">Update everyone's papers</button> <span id="upmsg" class="soft" role="status">For editors: finds and adds anything new for the whole group.</span></p>
 </div>
 </main></div>
+<div id="ring" hidden></div>
+<dialog id="card" aria-labelledby="ctitle"><h3 id="ctitle"></h3><p id="ctext"></p><div class="acts"><button id="cnext" class="primary"></button><button id="cback">Back</button><button id="cskip">Skip</button><span id="cnum" class="soft" style="margin-left:auto"></span></div></dialog>
 <button id="up" title="Back to top" aria-label="Back to top">↑</button>
 <script>
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2010-\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").toLowerCase();
@@ -126,7 +149,7 @@ let rules={affil:true};
 function index(){const by=new Map();for(const m of people){const k=nameKey(m.name)[1];by.has(k)||by.set(k,[]);by.get(k).push(m)}
  for(const p of papers){p.who=new Set();p.bold=p.authors.map(a=>{const l=(by.get(nameKey(a)[1])||[]).filter(m=>isBy(m.name,a));l.forEach(m=>p.who.add(m.name));return l.length>0});
   p.txt=fold([p.title,p.authors.join(' '),p.authors.map(cite).join(' '),p.venue,p.doi,p.year].join(' '))}}
-const parsePeople=t=>t.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).map(l=>l.split(',').map(x=>x.trim().replace(/^"|"$/g,''))).filter(c=>c[0]).map(([name,orcid,from,until])=>({name,orcid,from,until})).sort((a,b)=>(nameKey(a.name)[1]||'').localeCompare(nameKey(b.name)[1]||'')||a.name.localeCompare(b.name));
+const parsePeople=t=>t.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).map(l=>l.split(',').map(x=>x.trim().replace(/^"|"$/g,''))).filter(c=>c[0]).map(([name,orcid,from,until,group])=>({name,orcid,from,until,group:(group||'').toLowerCase()})).sort((a,b)=>(nameKey(a.name)[1]||'').localeCompare(nameKey(b.name)[1]||'')||a.name.localeCompare(b.name));
 /* papers put under their year, newest first */
 function grouped(l){const g=new Map();[...l].sort((a,b)=>cite(a.authors[0]||'').localeCompare(cite(b.authors[0]||''))).forEach(p=>{const k=/^(thesis|dissertation)$/.test(p.type)?'PhD theses':p.year?String(p.year):'Undated';g.has(k)||g.set(k,[]);g.get(k).push(p)});
  const o=k=>/^\d/.test(k)?-k:k==='Undated'?1:2;return[...g].sort((a,b)=>o(a[0])-o(b[0]))}
@@ -165,7 +188,6 @@ function saveBib(l,name,b){if(!l.length)return flash(b,'No papers to download','
  a.href=u;a.download=name+'.bib';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 /* the papers showing, so choosing a person first gives only theirs; the file is named after the person and year */
 $('bib').onclick=e=>{e.preventDefault();saveBib(groups().flatMap(x=>x[1]),[slug($('who').value),'papers',$('yr').value].filter(Boolean).join('-'),$('bib'))};
-$('goget').onclick=e=>{e.preventDefault();tab('new');$('nname').focus()};
 /* the edit link works out the repository from the github.io address */
 const gh=/^([\w-]+)\.github\.io$/.exec(location.hostname);if(gh){$('edit').href=`https://github.com/${gh[1]}/${location.pathname.split('/')[1]||location.hostname}/edit/HEAD/papers.bib`;$('edit').hidden=false}
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.text()});
@@ -184,27 +206,50 @@ const oid=s=>{const d=String(s||'').toUpperCase().replace(/[\u2010-\u2014]/g,'-'
 const okOrcid=s=>/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(s)&&(12-[...s.replace(/-/g,'').slice(0,15)].reduce((t,d)=>(t+ +d)*2,0)%11)%11===(s.endsWith('X')?10:+s.slice(-1));
 const getJson=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 /* with a name instead: papers that carry no ORCID iD for this person, but name them at MSSL */
-async function fromCrossref(o,name){const j=await getJson(`https://api.crossref.org/works?${name?`query.author=${encodeURIComponent(name)}&query.affiliation=Mullard+Space+Science+Laboratory&rows=200`:`filter=orcid:${o}&rows=1000`}&select=DOI,title,author,container-title,issued,type`);
- const full=a=>(a.given||'')+' '+(a.family||''),mine=a=>name?!a.ORCID&&a.family&&isBy(name,full(a))&&verdictOf((a.affiliation||[]).map(x=>x.name))==='yes':oid(a.ORCID)===o;
- return j.message.items.filter(i=>!name||(i.author||[]).some(mine)).map(i=>{const me=(i.author||[]).find(mine)||{};
+const fromCrossref=async(o,name)=>readCrossref((await getJson(`https://api.crossref.org/works?${name?`query.author=${encodeURIComponent(name)}&query.affiliation=Mullard+Space+Science+Laboratory&rows=200`:`filter=orcid:${o}&rows=1000`}&select=DOI,title,author,container-title,issued,type`)).message.items,o,name);
+/* the readers also take the answers that add_papers.py saved */
+function readCrossref(items,o,name){const full=a=>(a.given||'')+' '+(a.family||''),mine=a=>name?!a.ORCID&&a.family&&isBy(name,full(a))&&verdictOf((a.affiliation||[]).map(x=>x.name))==='yes':oid(a.ORCID)===o;
+ return items.filter(i=>!name||(i.author||[]).some(mine)).map(i=>{const me=(i.author||[]).find(mine)||{};
   return{src:1,me:name?'':strip(full(me)),doi:cleanDoi(i.DOI),title:strip((i.title||[])[0]),authors:(i.author||[]).map(a=>strip((a.given||'')+' '+(a.family||a.name||''))),venue:strip((i['container-title']||[])[0]),year:((i.issued||{})['date-parts']||[[0]])[0][0]||0,type:i.type,affil:verdictOf((me.affiliation||[]).map(x=>x.name))}})}
+const oaInst=me=>(me.institutions||[]).filter(x=>x.display_name).map(x=>strip(x.display_name));
 const oaPlaces=me=>{const raw=(me.raw_affiliation_strings||[]).filter(Boolean),inst=(me.institutions||[]).map(x=>x.display_name);return raw.length?[...raw,...inst.filter(x=>MSSL.test(x))]:inst};
 async function fromOpenAlex(o){const all=[];let partial=false;
- for(let p=1;p<6;p++){let j;try{j=await getJson(`https://api.openalex.org/works?filter=author.orcid:${o}&per-page=200&page=${p}&select=id,doi,display_name,type,publication_year,primary_location,is_authors_truncated,authorships`)}catch(e){if(p===1)throw e;partial=true;break}
+ for(let p=1;p<6;p++){let j;try{j=await getJson(`https://api.openalex.org/works?filter=author.orcid:${o}&per-page=200&page=${p}&select=id,doi,display_name,type,publication_year,primary_location,primary_topic,is_authors_truncated,authorships`)}catch(e){if(p===1)throw e;partial=true;break}
   all.push(...j.results);if(j.results.length<200)break;if(p===5)partial=true}
- const out=all.map(w=>{const au=w.authorships||[],mine=au.find(a=>oid((a.author||{}).orcid)===o),me=mine||{};
-  return{src:0,id:String(w.id||'').split('/').pop(),cut:!mine&&!!w.is_authors_truncated,me:strip((me.author||{}).display_name),doi:cleanDoi(w.doi),title:strip(w.display_name),authors:au.map(a=>strip((a.author||{}).display_name)),venue:strip(((w.primary_location||{}).source||{}).display_name),year:w.publication_year||0,type:w.type,affil:verdictOf(oaPlaces(me)),
+ const out=readOpenAlex(all,o);out.partial=partial;return out}
+const readOpenAlex=(all,o)=>all.map(w=>{const au=w.authorships||[],mine=au.find(a=>oid((a.author||{}).orcid)===o)||w.me,me=mine||{};
+  return{src:0,id:String(w.id||'').split('/').pop(),cut:!mine&&!!w.is_authors_truncated,me:strip((me.author||{}).display_name),doi:cleanDoi(w.doi),title:strip(w.display_name),authors:au.map(a=>strip((a.author||{}).display_name)),venue:strip(((w.primary_location||{}).source||{}).display_name||(w.primary_location||{}).raw_source_name),link:String((w.primary_location||{}).landing_page_url||''),year:w.publication_year||0,type:w.type,topic:strip((w.primary_topic||{}).display_name),affil:verdictOf(oaPlaces(me)),inst:oaInst(me),
    mates:au.filter(a=>(a.author||{}).orcid&&a!==mine&&oaPlaces(a).some(x=>MSSL.test(x))).map(a=>({orcid:oid(a.author.orcid),name:latin(strip(a.author.display_name).replace(/[,"<>{}=:]/g,''))}))}});
- out.partial=partial;return out}
 /* lists of papers carry only the first 100 authors, so longer papers are fetched one by one */
 async function fillCut(works,known,o){const todo=works.filter(x=>x.cut&&!known.has(x.doi));let failed=todo.length>60;
- for(let i=0;i<Math.min(todo.length,60);i+=6)await Promise.all(todo.slice(i,i+6).map(async x=>{try{const w=await getJson(`https://api.openalex.org/works/${x.id}?select=authorships`),me=(w.authorships||[]).find(a=>oid((a.author||{}).orcid)===o)||{};x.affil=verdictOf(oaPlaces(me))}catch{failed=true}}));return failed}
+ for(let i=0;i<Math.min(todo.length,60);i+=6)await Promise.all(todo.slice(i,i+6).map(async x=>{try{const w=await getJson(`https://api.openalex.org/works/${x.id}?select=authorships`),me=(w.authorships||[]).find(a=>oid((a.author||{}).orcid)===o)||{};x.affil=verdictOf(oaPlaces(me));x.inst=oaInst(me);x.cut=false}catch{failed=true}}));return failed}
+/* ---- What add_papers.py saved for the people in people.csv, so they open without a search. index: ORCID iD -> date, and [year, verdict, places] per paper ---- */
+let index0={};
+const loadIndex=()=>load('saved/index.json').then(t=>{index0=JSON.parse(t)}).catch(()=>{index0={}});
+async function fromSaved(o){if(!(index0[o]||{}).saved)return null;try{const j=JSON.parse(await load(`saved/${o}.json`));return[readCrossref(j.crossref,o),readOpenAlex(j.openalex,o),j.byName]}catch{return null}}
+/* the same rows from a search made just now */
+function rowsOf(lists){const m=new Map();for(const x of lists.flat()){if(!x.title||!x.doi||!x.year||isAbstract(x)||/peer-review|dataset|component|paratext|supplementary|grant/.test(x.type))continue;const t=titleKey(x.title),k=t.length>25?t:x.doi,o=m.get(k);
+  m.set(k,{...(!o||score(x)>score(o)?x:o),affil:o&&rank[o.affil]>rank[x.affil]?o.affil:x.affil,cut:!!(x.cut||o&&o.cut),inst:(x.inst||[]).length?x.inst:o&&o.inst||[]})}
+ return[...m.values()].filter(x=>x.affil!=='unknown'||x.cut).map(x=>[x.year,x.affil==='unknown'?'open':x.affil,x.inst])}
+/* a line about where the newest papers are from. Years without papers and papers without an affiliation say nothing, so they are not used */
+function lately(rows){if(!(rows||[]).some(r=>r[1]==='yes'))return'';
+ const last=Math.max(...rows.filter(r=>r[1]==='yes'||r[1]==='bare').map(r=>r[0])),newer=rows.filter(r=>r[0]>last);if(!newer.length||newer.some(r=>r[1]==='open'))return'';
+ const n=new Map();for(const r of newer)for(const p of new Set(r[2]||[]))n.set(p,(n.get(p)||0)+1);
+ const top=[...n].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ return`Last MSSL paper ${last} · newer: ${top.length?top[0]+(top.length>1?` + ${top.length-1} more`:''):'not MSSL'}`}
+/* the group column of people.csv decides. add_papers.py writes "no" once, when someone's newest papers name other places, and then searches for them only once a year */
+const inGroup=m=>m.group!=='no';
+const niceDate=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 /* a preprint and its published version share a title, so papers are matched by title as well as DOI */
 const titleKey=s=>fold(s).replace(/[^\p{L}\p{N}]+/gu,'');
 const score=x=>(x.doi?4:0)+(/^(journal-)?article$/.test(x.type)?2:0)+x.src;
 const isPreprint=x=>/arxiv|research square|essoar|preprint|egusphere|ssrn/i.test(x.venue)||/^10\.(48550|21203|22541|31223|2139)\//.test(x.doi);
-const isAbstract=x=>/^10\.5194\/(egusphere-egu|epsc|egu)/.test(x.doi)||/abstracts|general assembly|meeting/i.test(x.venue);
-const kindOf=x=>!x.doi?'nodoi':x.affil==='unknown'?'unknown':x.affil!=='yes'?'dept':isAbstract(x)?'abstract':'main';
+/* a talk without a DOI has more clues: its type, a short venue name, or the meeting's code in its NASA ADS link (2019AGUFMSH...).
+   For papers with a DOI the rule stays the same as in add_papers.py, so the page and the Action agree */
+const TALK=/^(AGUFM|AGUSM|EGUGA|cosp)$/i,ADSTALK=/\/\d{4}(AGUFM|AGUSM|EGUGA|cosp|.{4}\.confE)/i;
+const isAbstract=x=>/^10\.5194\/(egusphere-egu|epsc|egu)/.test(x.doi)||/abstracts|general assembly|meeting/i.test(x.venue)||!x.doi&&(x.type==='conference-abstract'||TALK.test(x.venue)||ADSTALK.test(x.link||''));
+/* "is it a talk?" is asked before "has it no DOI?", so talks do not end up between the papers */
+const kindOf=x=>!x.doi?(isAbstract(x)?'abstract':'nodoi'):x.affil==='unknown'?'unknown':x.affil!=='yes'?'dept':isAbstract(x)?'abstract':'main';
 /* a line in ignored.txt is a DOI, and an ORCID iD too if it was only unticked for that person */
 const ignoredFor=o=>new Set(ignoredText.split(/\r?\n/).filter(l=>!/^\s*#/.test(l)).filter(l=>{const i=oid(l.replace(/10\.\d{4,9}\/\S+/,''));return!i||i===o}).map(cleanDoi).filter(Boolean));
 function sort(lists){const shown=papers.filter(p=>p.affil!=='no'),hid=papers.filter(p=>p.affil==='no'),dois=l=>new Set(l.map(p=>p.doi).filter(Boolean)),titles=l=>new Set(l.map(p=>titleKey(p.title)).filter(Boolean));
@@ -219,8 +264,36 @@ function sort(lists){const shown=papers.filter(p=>p.affil!=='no'),hid=papers.fil
  for(const[k,x]of byKey){if(x.affil==='bare'&&has){x.affil='yes';x.bare=true}
   if(x.affil==='no'||x.affil!=='yes'&&(hD.has(x.doi)||hT.has(titleKey(x.title)))){elsewhere++;continue}x.on=kindOf(x)==='main';found.set(k,x)}
  for(const k of found.keys())site.delete(k);onSite=site.size;siteMssl=siteYes.size}
+/* ---- Missing DOIs: Crossref is searched by title, because one search covers whoever the co-authors are ---- */
+const wordsOf=s=>new Set(fold(s).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2)),lastName=n=>fold(flip(n)).split(/\s+/).pop();
+/* a proceedings paper or thesis often shares its title with the later journal paper, so those two are never matched without a person */
+const sameKind=(x,c)=>/^conference/.test(x.type)?/^proceedings/.test(c.type):!/^(dissertation|report|book|book-chapter)$/.test(x.type)||c.type===x.type;
+/* same = same title, a shared author, a year within 1 and the same kind of paper. maybe = close, so a person decides */
+function matchDoi(x,items){const t=titleKey(x.title),W=wordsOf(x.title),mine=new Set(x.authors.map(lastName));let maybe=null,best=0;
+ for(const i of items){const c={doi:cleanDoi(i.DOI),title:strip((i.title||[])[0]),venue:strip((i['container-title']||[])[0]),year:((i.issued||{})['date-parts']||[[0]])[0][0]||0,type:i.type};
+  if(!c.doi||!c.title||/peer-review|dataset|component|grant|journal-issue|^journal$|^proceedings$/.test(c.type)||isAbstract(c))continue;
+  const shared=(i.author||[]).some(a=>a.family&&mine.has(lastName(a.family))),near=x.year&&c.year&&Math.abs(x.year-c.year)<=1,exact=titleKey(c.title)===t;
+  if(exact&&t.length>25&&shared&&near&&!isPreprint(c)&&c.type!=='posted-content'&&sameKind(x,c))return{same:c};
+  const w=wordsOf(c.title),both=[...w].filter(k=>W.has(k)).length,like=exact?1:both/Math.max(1,new Set([...w,...W]).size);
+  if(shared&&like>=.6&&like>best){best=like;maybe=c}}
+ return maybe?{maybe}:{none:true}}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const askTitle=x=>getJson(`https://api.crossref.org/works?query.bibliographic=${encodeURIComponent((x.title.slice(0,300)+' '+(x.authors[0]?lastName(x.authors[0]):'')).trim())}&rows=5&select=DOI,title,author,container-title,issued,type`).then(j=>matchDoi(x,j.message.items));
+/* gives a paper its DOI, in the list as well. Returns where it went */
+function giveDoi(x,c){const i=got.items.find(p=>p.f===x),same=got.items.find(p=>p!==i&&p.doi===c.doi),site=papers.some(p=>p.title&&p.affil!=='no'&&p.doi===c.doi),drop=()=>{found.delete(x.key);if(i&&same)got.items=got.items.filter(p=>p!==i);else if(i)i.f=undefined};
+ if(ignoredFor(person.orcid).has(c.doi)){found.delete(x.key);got.items=got.items.filter(p=>p!==i);return'ignored'}
+ if(i)Object.assign(i,{doi:c.doi,mssl:site||x.affil==='yes'});
+ if(site){drop();return'site'}
+ if([...found.values()].some(y=>y!==x&&y.doi===c.doi)||same){drop();return'twice'}
+ /* byTitle: the Action does not find this DOI under the person, so the request has to name it */
+ Object.assign(x,{doi:c.doi,venue:x.venue||c.venue,byTitle:true,look:null});if(i)i.venue=x.venue;
+ const k=kindOf(x);if(k==='main')x.on=true;return k}
 /* ---- Get this list: every paper found for the person, also those already on the website. Nothing here is saved or sent ---- */
-let got={items:[],scope:'mssl'};
+/* corrections to the topics: new names, papers moved to another topic, and topics left out. They last until the next lookup */
+const noEdits=()=>({names:new Map(),moved:new Map(),hidden:new Set(),made:0});
+/* the filters above the list, and changes made by hand to it. They also last until the next lookup */
+function noFilter(){return{role:'all',aff:'any',place:'',topic:'',venue:'',q:'',jour:{names:new Map(),hidden:new Set()},alt:false,co:{hidden:new Set(),put:new Map(),recent:false},more:false,places:new Map(),hide:new Set(),order:null,listing:false}}
+let got={items:[],topics:new Map(),view:'topics',edit:noEdits(),...noFilter()};
 function collect(lists){const ign=ignoredFor(person.orcid),long=t=>t.length>25,at=new Map(),m=new Map(),seen=new Map(),all=lists.flat(),has=all.some(x=>x.affil==='yes');
  for(const p of papers)if(p.title)for(const k of[p.doi,long(titleKey(p.title))&&titleKey(p.title)])if(k&&(!at.has(k)||at.get(k).affil==='no'))at.set(k,p);
  for(const x of all){if(!x.title||ign.has(x.doi))continue;const t=titleKey(x.title),k=long(t)?t:x.doi||t,o=m.get(k);if(!o){m.set(k,x);continue}
@@ -232,54 +305,342 @@ function collect(lists){const ign=ignoredFor(person.orcid),long=t=>t.length>25,a
   const i=put(p||x,{mssl,abs,f:found.get(k)});if(s)seen.set(s,i)}
  /* a member's papers that were added by hand count too */
  for(const n of people.filter(q=>oid(q.orcid)===person.orcid).map(q=>q.name))for(const p of papers)if(p.title&&p.who.has(n)){const i=seen.get(p);if(!i)seen.set(p,put(p,{mssl:p.affil!=='no'}));else if(p.affil!=='no')i.mssl=true}
- got={items,scope:items.some(i=>i.mssl)?'mssl':'all'}}
+ /* topics are kept apart from the papers, because the copy from papers.bib or Crossref has none */
+ const topics=new Map();for(const x of all)if(x.topic)for(const k of[x.doi,long(titleKey(x.title))&&titleKey(x.title)])if(k&&!topics.has(k))topics.set(k,x.topic);
+ /* the same for affiliations: every place OpenAlex recorded for this person on a paper */
+ const places=new Map();for(const x of all){const ks=[x.doi,long(titleKey(x.title))&&titleKey(x.title)].filter(Boolean),e=ks.map(k=>places.get(k)).find(Boolean)||new Map();
+  for(const n of x.inst||[])e.set(fold(n),n);for(const k of ks)places.set(k,e)}
+ got={items,topics,edit:noEdits(),editing:false,view:got.view||'topics',...noFilter(),places}}
 /* the ticks further down count here as well */
-const picked=(s=got.scope)=>got.items.filter(({f,abs,mssl})=>abs?!!(f&&f.on):f&&kindOf(f)==='main'&&!f.on?false:s==='all'||mssl||!!(f&&f.on));
+const ticked=({f,abs})=>abs?!!(f&&f.on):!(f&&kindOf(f)==='main'&&!f.on),inMssl=i=>i.mssl||!!(i.f&&i.f.on);
+/* every affiliation on a paper apart from MSSL. UCL on an MSSL paper is MSSL itself, so it is not listed twice */
+const otherPlaces=p=>[...(got.places.get(p.doi)||(p.tk.length>25&&got.places.get(p.tk))||[])].filter(([,n])=>!MSSL.test(n)&&!(inMssl(p)&&UCL.test(n)));
+/* a paper that lists MSSL and another place is in both */
+const picked=(role=got.role,aff=got.aff,hidden=false,place=got.place,{topic=got.topic,venue=got.venue}={})=>{const words=fold(got.q).split(/\s+/).filter(Boolean);return got.items.filter(p=>ticked(p)&&got.hide.has(p)===hidden&&(role==='all'||(role==='first')===!!p.bold[0])
+ &&(aff==='any'||(aff==='mssl'?inMssl(p):otherPlaces(p).some(([k])=>!place||k===place)))&&(!topic||topicKey(p)===topic)&&(!venue||venueKeyOf(p)===venue)&&(!words.length||(t=>words.every(w=>t.includes(w)))(textOf(p))))};
+const textOf=p=>fold([p.title,p.authors.join(' '),p.authors.map(cite).join(' '),p.venue,p.year||'',p.doi].join(' '));
+/* the menus use corrected names, so topics or journals merged by hand are one entry */
+const topicKey=p=>{const t=topicOf(p);return t?fold(topicName(t)):'~none'},venueKeyOf=p=>{const j=journalOf(p);return j?j.key:'~none'};
+const narrowed=()=>!!(got.topic||got.venue||got.q.trim());
+const clearFilters=()=>Object.assign(got,{role:'all',aff:'any',place:'',topic:'',venue:'',q:''});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s,topicLabel=p=>topicOf(p)?topicName(topicOf(p)):'No topic recorded',venueLabel=p=>{const j=journalOf(p);return j?cap(j.full):'No journal recorded'};
+const labelFor=(k,key,label)=>{const p=got.items.find(p=>key(p)===k);return p?label(p):''};
+const placeName=()=>got.items.flatMap(otherPlaces).find(([k])=>k===got.place)?.[1]||'';
+/* years as usual; inside a year, the order set by hand if there is one. One order for the whole list, so filters do not change it */
+function arrange(l){const g=grouped(l);if(got.order){const at=new Map(got.order.map((p,i)=>[p,i])),n=got.order.length;for(const[,a]of g)a.sort((x,y)=>(at.get(x)??n)-(at.get(y)??n))}return g}
+function shift(p,step){const l=(arrange(picked()).find(g=>g[1].includes(p))||[0,[]])[1],next=l[l.indexOf(p)+step];if(!next)return;
+ const o=arrange(got.items).flatMap(g=>g[1]).filter(x=>x!==p);o.splice(o.indexOf(next)+(step>0?1:0),0,p);got.order=o}
+const nounOf=()=>({all:'',first:'first-author ',co:'co-author '})[got.role]+(got.aff==='mssl'?'MSSL ':'')+'papers'+(got.aff==='other'?got.place?' from '+placeName():' with another affiliation':'')+(got.topic?`, topic “${labelFor(got.topic,topicKey,topicLabel)}”`:'')+(got.venue?`, journal “${labelFor(got.venue,venueKeyOf,venueLabel)}”`:'')+(got.q.trim()?`, search “${got.q.trim()}”`:'');
 function addPasted(text){const l=parseBib(text).filter(p=>p.title&&p.authors.length);let n=0,dup=0,cut=0;if(!l.length)return'No BibTeX found. It should start with @article or similar.';
  for(const p of l){const tk=titleKey(p.title),short=/^others$/i.test(p.authors[p.authors.length-1]),raw=p.raw.replace(/^[ \t]*affil\s*=.*\n?/gmi,''),o=got.items.find(i=>p.doi&&i.doi===p.doi||i.tk===tk&&(tk.length>25||i.year===p.year));
   if(o){dup++;if(isPreprint(o)&&p.venue&&!isPreprint(p))Object.assign(o,{venue:p.venue,year:p.year||o.year,type:p.type,doi:p.doi,url:p.url},short?{raw:''}:{raw,authors:p.authors,bold:p.authors.map(a=>isBy(person.name,a))});continue}
   if(short)cut++;n++;got.items.push({...p,raw,tk,mssl:false,bold:p.authors.map(a=>isBy(person.name,a))})}
- got.scope='all';return`${n} added${dup?`, ${dup} already in the list`:''}.${cut?` ${cut} end${cut===1?'s':''} in “et al.” because the author list was shortened.`:''}`}
-const GET=`<div class="panel"><h3>Get this list</h3><div class="pick"><label><input type="radio" name="scope" value="mssl"><span>MSSL papers (<span id="nmssl"></span>)</span></label><label><input type="radio" name="scope" value="all"><span>All papers (<span id="nall"></span>)</span></label></div>
-<div class="acts"><button id="gcopy" class="primary">Copy list</button><button id="gbib">Download BibTeX</button></div>
-<p class="soft">No account needed, and nothing is added to the website. Check the list before you use it: papers can be missing from the public records.</p>
-<details><summary>Add missing papers, for example from Google Scholar</summary><p class="soft">In your Google Scholar profile, tick the papers, choose Export, then BibTeX, and paste the text here. Papers already in the list are not added twice. The text stays in this browser tab.</p>
-<textarea id="paste" aria-label="BibTeX to add" spellcheck="false" placeholder="@article{…"></textarea><button id="merge">Add to my list</button> <span id="pmsg" class="soft" role="status" style="margin-left:8px"></span></details>
-<details id="gsee"><summary>See the list</summary><div id="glist"></div></details></div>`;
-function drawGet(){$('nmssl').textContent=picked('mssl').length;$('nall').textContent=picked('all').length;const l=picked(),none=!l.length;$('gcopy').disabled=$('gbib').disabled=none;
- for(const r of document.querySelectorAll('input[name=scope]'))r.checked=r.value===got.scope;$('glist').innerHTML=none?'<p>No papers yet.</p>':htmlOf(grouped(l)).replace(/ data-y="[^"]*"/g,'')}
-function wireGet(){$('gcopy').onclick=()=>copyList(grouped(picked()),$('gcopy'),'Copy list');
- $('gbib').onclick=()=>saveBib(grouped(picked()).flatMap(x=>x[1]).map(p=>p.raw?{...p,raw:p.raw.replace(/^[ \t]*affil\s*=.*\n?/gmi,'')}:p),`${slug(person.name)}-${got.scope==='all'?'all':'mssl'}-papers`,$('gbib'));
+ clearFilters();return`${n} added${dup?`, ${dup} already in the list`:''}.${cut?` ${cut} end${cut===1?'s':''} in “et al.” because the author list was shortened.`:''}`}
+function addByHand({title,authors,journal,year,review}){title=strip(title);journal=strip(journal);year=year.trim();const tk=titleKey(title);
+ if(!tk)return'Enter the title.';
+ const names=(/;/.test(authors)?authors.split(';'):authors.split(/,|\s+and\s+/i)).map(a=>strip(a)).filter(Boolean).map(a=>{const m=/^(.*\p{Ll}.*?)\s+((?:\p{Lu}[.-]?\s?){1,4})$/u.exec(a);return m?[...m[2].replace(/[^\p{L}]/gu,'')].map(c=>c+'.').join(' ')+' '+m[1]:flip(a)});
+ if(!names.some(a=>isBy(person.name,a)))return`Enter all the authors, including ${person.name}, for example: ${cite(person.name)}, Smith J.`;
+ if(!journal&&!review)return'Enter the journal, or tick Under review.';
+ if(year?!/^(19|20)\d\d$/.test(year):!review)return'Enter the year as four digits.';
+ if(got.items.some(i=>i.tk===tk))return'A paper with this title is already in the list. Look under Edit list if you hid it.';
+ got.items.push({title,authors:names,venue:review?(journal?journal+' (under review)':'under review'):journal,year:+year||0,doi:'',url:'',raw:'',type:review?'other':'journal',tk,mssl:false,hand:true,review:!!review,bold:names.map(a=>isBy(person.name,a))});clearFilters();return''}
+const GET=`<div class="panel"><h3>Get this list</h3><div id="fbox"><div class="flt"><span id="fl1">Author</span><div class="views" role="group" aria-labelledby="fl1"><button data-role="all"></button><button data-role="first"></button><button data-role="co"></button></div>
+<span id="fl2">Affiliation</span><div class="views" role="group" aria-labelledby="fl2"><button data-aff="any"></button><button data-aff="mssl"></button><button data-aff="other"></button></div></div>
+<label id="placebox" class="cur">Which one <select id="place"></select></label>
+<div class="mf"><label>Topic<select id="ftopic"></select></label><label>Journal<select id="fvenue"></select></label><label>Search<input id="fq" type="search" placeholder="Title, author or year" autocomplete="off"></label></div>
+<div class="fsum"><span id="fsum" class="soft" role="status"></span><button id="fclear">Clear filters</button></div></div><p id="fnote" class="soft"></p>
+<div class="acts"><button id="gcopy" class="primary">Copy list</button><button id="gbib">Download BibTeX</button><button id="gledit">Edit list</button></div>
+<details id="gsee"><summary>See the list</summary><div id="glist"></div></details>
+<div id="notadded"></div>
+<div id="addsite"></div>
+<details id="addone"><summary>Add one paper by hand</summary><div class="mf"><label class="wide">Title<input id="htitle" autocomplete="off"></label><label class="wide">All authors, in order<input id="hauth" autocomplete="off" placeholder="Smith J, Jones AB"></label><label>Journal<input id="hjour" autocomplete="off"></label><label>Year<input id="hyear" inputmode="numeric" autocomplete="off"></label></div>
+<label><input id="hrev" type="checkbox"><span>Under review. It is listed, but not counted as a paper in that journal</span></label><button id="hadd">Add this paper</button> <span id="hmsg" class="soft" role="status"></span></details>
+<details><summary>Add missing papers, for example from Google Scholar</summary><textarea id="paste" aria-label="BibTeX to add" spellcheck="false" placeholder="@article{…"></textarea><button id="merge">Add to my list</button> <span id="pmsg" class="soft" role="status" style="margin-left:8px"></span></details></div>`;
+function drawFilters(){const n=new Map();for(const p of got.items.filter(ticked))for(const[k,name]of otherPlaces(p))n.set(k,name);
+ if(!n.has(got.place))got.place='';if(!n.size&&got.aff==='other')got.aff='any';
+ const set=(b,on,t,c)=>{b.setAttribute('aria-pressed',on);b.textContent=t+' ('+c+')'};
+ for(const b of document.querySelectorAll('[data-role]')){const r=b.dataset.role;set(b,r===got.role,{all:'All',first:'First author',co:'Co-author'}[r],picked(r).length)}
+ for(const b of document.querySelectorAll('[data-aff]')){const a=b.dataset.aff;b.hidden=a==='other'&&!n.size;set(b,a===got.aff,{any:'Any',mssl:'MSSL',other:'Others'}[a],picked(got.role,a,false,'').length)}
+ /* every other affiliation, the most frequent first */
+ $('placebox').hidden=got.aff!=='other';$('place').innerHTML=`<option value="">All others</option>`+[...n].map(([k,name])=>({k,name,c:picked(got.role,'other',false,k).length})).sort((a,b)=>b.c-a.c||a.name.localeCompare(b.name)).map(x=>`<option value="${esc(x.k)}"${x.k===got.place?' selected':''}>${esc(x.name)} (${x.c})</option>`).join('');
+ for(const[id,f,key,label,all]of[['ftopic','topic',topicKey,topicLabel,'All topics'],['fvenue','venue',venueKeyOf,venueLabel,'All journals']]){
+  if(got[f]&&!got.items.some(p=>key(p)===got[f]))got[f]='';const m=new Map();for(const p of picked(got.role,got.aff,false,got.place,{[f]:''})){const k=key(p),e=m.get(k)||{k,name:label(p),c:0};e.c++;m.set(k,e)}
+  if(got[f]&&!m.has(got[f]))m.set(got[f],{k:got[f],name:labelFor(got[f],key,label),c:0});
+  $(id).innerHTML=`<option value="">${all}</option>`+[...m.values()].sort((a,b)=>(a.k[0]==='~')-(b.k[0]==='~')||b.c-a.c||a.name.localeCompare(b.name)).map(x=>`<option value="${esc(x.k)}"${x.k===got[f]?' selected':''}>${esc(x.name)} (${x.c})</option>`).join('')}
+ if($('fq').value!==got.q)$('fq').value=got.q;const total=got.items.filter(p=>ticked(p)&&!got.hide.has(p)).length;$('fsum').textContent=`Showing ${picked().length} of ${total} papers`;$('fclear').disabled=!narrowed()&&got.role==='all'&&got.aff==='any';
+ const un=picked(got.role,'any').filter(p=>!inMssl(p)&&!otherPlaces(p).length).length;$('fnote').textContent=un?`${un} paper${un===1?' has':'s have'} no clear affiliation recorded, so ${un===1?'it is':'they are'} only under Any.`:''}
+function drawList(){const g=arrange(picked()),at=new Map(got.items.map((p,i)=>[p,i])),hid=got.items.filter(p=>got.hide.has(p));$('gledit').textContent=got.listing?'Done editing':'Edit list';
+ if(!got.listing)return $('glist').innerHTML=g.length?htmlOf(g).replace(/ data-y="[^"]*"/g,''):'<p>No papers here.</p>';
+ const b=(k,p,t,l,off)=>`<button data-${k}="${at.get(p)}" aria-label="${l}: ${esc(p.title)}" title="${l}"${off?' disabled':''}>${t}</button>`;
+ $('glist').innerHTML=`<p class="soft">Hide a paper to leave it out of the list and the graphs, or move it within its year. These changes are only for copying and downloading: they are not saved, and nothing changes on the website.</p>`
+  +(g.map(([k,l])=>`<h2>${esc(k)}</h2><ul>${l.map((p,i)=>`<li><div class="le"><span>${line(p)}</span><span class="leb">${b('up',p,'↑','Move up',!i)}${b('down',p,'↓','Move down',i===l.length-1)}${b('hide',p,'Hide','Hide')}</span></div></li>`).join('')}</ul>`).join('')||'<p>No papers here.</p>')
+  +(hid.length?`<h2>Hidden (${hid.length})</h2><ul>${hid.map(p=>`<li><div class="le"><span class="soft">${line(p)}</span><span class="leb">${b('show',p,'Show','Show again')}</span></div></li>`).join('')}</ul>`:'')
+  +(hid.length||got.order?'<p><button id="lundo">Undo all changes to the list</button></p>':'')}
+function drawGet(){drawFilters();$('gcopy').disabled=$('gbib').disabled=!picked().length;drawList();drawGraph();if(got.editing)drawEditor()}
+function wireGet(){wireGraph();for(const b of document.querySelectorAll('[data-role]'))b.onclick=()=>{got.role=b.dataset.role;drawGet()};
+ for(const b of document.querySelectorAll('[data-aff]'))b.onclick=()=>{got.aff=b.dataset.aff;drawGet()};
+ $('place').onchange=()=>{got.place=$('place').value;drawGet()};
+ $('ftopic').onchange=()=>{got.topic=$('ftopic').value;drawGet()};$('fvenue').onchange=()=>{got.venue=$('fvenue').value;drawGet()};$('fq').oninput=()=>{got.q=$('fq').value;drawGet()};
+ $('fclear').onclick=()=>{clearFilters();drawGet();$('fq').focus()};
+ $('hadd').onclick=()=>{const m=addByHand({title:$('htitle').value,authors:$('hauth').value,journal:$('hjour').value,year:$('hyear').value,review:$('hrev').checked});$('hmsg').textContent=m||'Added to the list.';if(m)return;for(const i of['htitle','hauth','hjour','hyear'])$(i).value='';$('hrev').checked=false;drawGet()};
+ $('gledit').onclick=()=>{got.listing=!got.listing;if(got.listing)$('gsee').open=true;drawList()};
+ $('glist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,k=['up','down','hide','show'].find(x=>d[x]!==undefined),p=k&&got.items[d[k]];
+  if(b.id==='lundo'){got.hide.clear();got.order=null}else if(k==='up'||k==='down')shift(p,k==='up'?-1:1);else if(k==='hide')got.hide.add(p);else if(k==='show')got.hide.delete(p);else return;
+  /* keep the keyboard on the same paper, or on the next one if it was hidden */
+  const rows=[...$('glist').querySelectorAll('.le')],at=rows.indexOf(b.closest('.le'));drawGet();const now=[...$('glist').querySelectorAll('.le')];
+  const to=p&&(k==='up'||k==='down')?[k,k==='up'?'down':'up'].map(x=>$('glist').querySelector(`[data-${x}="${d[k]}"]`)).find(x=>x&&!x.disabled):now[Math.min(Math.max(at,0),now.length-1)]?.querySelector('[data-hide],[data-show]');(to||$('gledit')).focus({preventScroll:!to})};
+ $('gcopy').onclick=()=>copyList(arrange(picked()),$('gcopy'),'Copy list');
+ $('gbib').onclick=()=>saveBib(arrange(picked()).flatMap(x=>x[1]).map(p=>p.raw?{...p,raw:p.raw.replace(/^[ \t]*affil\s*=.*\n?/gmi,'')}:p),[slug(person.name),got.aff==='any'?got.role==='all'?'all':'':got.aff==='other'?slug(placeName())||'other-affiliations':'mssl',{first:'first-author',co:'co-author'}[got.role],narrowed()?'selected':'','papers'].filter(Boolean).join('-'),$('gbib'));
  $('merge').onclick=()=>{const m=addPasted($('paste').value);$('pmsg').textContent=m;if(!/^No BibTeX/.test(m))$('paste').value='';drawGet()};drawGet()}
+/* ---- Graphs for a looked-up profile. They count the same papers as "Get this list" ---- */
+/* a paper points to a topic, and the topic has a name. Kept apart, so renaming a topic also covers papers moved into it later */
+const topicOf=p=>got.edit.moved.has(p)?got.edit.moved.get(p):got.topics.get(p.doi)||got.topics.get(titleKey(p.title))||'';
+const topicName=t=>got.edit.names.get(t)||t;
+const isEdited=()=>got.edit.names.size+got.edit.moved.size+got.edit.hidden.size>0;
+/* each view turns one paper into the things to count: [key, label] pairs. Spellings that share a key are counted together */
+/* usual short names. A journal that is not here is shown in full, so nothing is guessed */
+const SHORT={'astrophysical journal':'ApJ','astrophysical journal letters':'ApJL','astrophysical journal supplement series':'ApJS','astronomical journal':'AJ','planetary science journal':'PSJ','astronomy and astrophysics':'A&A','monthly notices of the royal astronomical society':'MNRAS','monthly notices of the royal astronomical society letters':'MNRAS Lett.','ras techniques and instruments':'RASTI','geophysical research letters':'GRL','journal of geophysical research space physics':'JGR Space Phys.','journal of geophysical research planets':'JGR Planets','journal of geophysical research atmospheres':'JGR Atmos.','journal of geophysical research':'JGR','annales geophysicae':'Ann. Geophys.','planetary and space science':'Planet. Space Sci.','space science reviews':'Space Sci. Rev.','solar physics':'Sol. Phys.','frontiers in astronomy and space sciences':'Front. Astron. Space Sci.','journal of space weather and space climate':'J. Space Weather Space Clim.','advances in space research':'Adv. Space Res.','journal of atmospheric and solar terrestrial physics':'J. Atmos. Sol.-Terr. Phys.','review of scientific instruments':'Rev. Sci. Instrum.','journal of instrumentation':'JINST','experimental astronomy':'Exp. Astron.','physical review letters':'PRL','physical review e':'Phys. Rev. E','physical review research':'Phys. Rev. Res.','physics of plasmas':'Phys. Plasmas','journal of plasma physics':'J. Plasma Phys.','plasma physics and controlled fusion':'PPCF','nature astronomy':'Nat. Astron.','nature physics':'Nat. Phys.','nature communications':'Nat. Commun.','scientific reports':'Sci. Rep.','bulletin of the aas':'BAAS','bulletin of the american astronomical society':'BAAS'};
+const SHORTS=new Map(Object.entries(SHORT).map(([k,v])=>[titleKey(k),v])),venueKey=s=>titleKey(s.replace(/&/g,' and ').replace(/^the\s+/i,''));
+/* places to upload work rather than journals. Their keys start with ~, so they are named under the ring instead */
+const STORE=/zenodo|figshare|\bdryad\b|pangaea|repositor|\bhal\b|eprints|ucl discovery|\bosti\b|\bntrs\b|technical reports server/i,bare=s=>s.replace(/\s*\(.*\)\s*$/,'');
+/* the journal of a paper: its id, the key it is counted under, and its full and short name. Changing the name changes the key, so two journals given the same name become one */
+function journalOf(p){if(p.review)return{key:'~review',full:'under review'};if(isPreprint(p))return{key:'~preprint',full:'preprints'};if(!p.venue)return null;if(STORE.test(p.venue))return{key:'~'+venueKey(bare(p.venue)),full:bare(p.venue)};
+ const id=venueKey(p.venue),own=got.jour.names.get(id),short=own||SHORTS.get(id)||p.venue;return{id,key:'j'+fold(short),full:own||p.venue,short}}
+const coOf=p=>p.authors.filter(a=>!/^others$/i.test(a.trim())&&!isBy(person.name,a)).map(a=>[nameKey(a)[1]+' '+(nameKey(a)[0]||'')[0],cite(latin(a))]);
+/* where to stop: people with the same count are kept together. If that leaves almost no one, the whole group is let in; only a very large group is split, and the note says so */
+
+const VIEWS={
+ topics:{tab:'Topics',title:n=>'What '+n+' works on',file:'topics',of:p=>{const t=topicOf(p),n=topicName(t);return t&&!got.edit.hidden.has(t)?[[fold(n),n]]:[]},
+  note:()=>'Each paper counts under its main topic. '+(isEdited()?'Topics are from OpenAlex and were edited by hand.':'OpenAlex assigns topics automatically, so some can be wrong. Press Edit topics to correct them.'),missing:'have no topic recorded'},
+ journals:{tab:'Journals',title:n=>'Where '+n+' publishes',file:'journals',journals:true,of:p=>{const j=journalOf(p);return j&&!got.jour.hidden.has(j.id)?[[j.key,j.full]]:[]},
+  note:()=>got.jour.names.size?'Some journal names were changed by hand.':'',missing:'have no journal recorded'},
+ people:{tab:'Co-authors',title:n=>'Who '+n+' publishes with',file:'co-authors',of:p=>coOf(p).filter(([k])=>!got.co.hidden.has(k)),
+  note:n=>`Total ${n} papers.`,missing:'list no co-authors'}};
+/* a tally: one step per paper, and a paper counts at most once for each key */
+function tally(list,of){const t=new Map();let used=0;
+ for(const p of list){const once=new Map(of(p));if(once.size)used++;
+  for(const[k,label]of once){const e=t.get(k)||{n:0,labels:new Map(),years:[]};e.n++;if(p.year)e.years.push(+p.year);e.labels.set(label,(e.labels.get(label)||0)+1);t.set(k,e)}}
+ /* the spelling used most often becomes the label */
+ const rows=[...t].map(([k,e])=>({k,n:e.n,years:e.years,label:[...e.labels].sort((a,b)=>b[1]-a[1])[0][0]})).sort((a,b)=>b.n-a.n||a.label.localeCompare(b.label));
+ return{rows,used,total:list.length}}
+/* the last 3 calendar years, counting this one */
+const SINCE=new Date().getFullYear()-2,graphList=()=>got.view==='people'&&got.co.recent?picked().filter(p=>p.year>=SINCE):picked();
+/* the co-authors showing: first the ones added by hand, then the most frequent. Someone moved to Others by hand stays out */
+function coShown(rows){const put=got.co.put,by=rows.filter(b=>put.get(b.k)).slice(0,5),auto=rows.filter(b=>!put.has(b.k)),fill=auto.slice(0,5-by.length),inn=new Set([...by,...fill]),last=fill[fill.length-1],next=auto[fill.length];
+ return{shown:rows.filter(b=>inn.has(b)),split:!!(last&&next&&last.n===next.n),byHand:rows.some(b=>put.has(b.k))}}
+/* purples in even steps, from dark for the biggest to light for the smallest. They follow UCL's range, but are spaced so that neighbours stay easy to tell apart. Grey is for Others, or for a sixth one. The same colours are in the CSS as --c0 to --c5 */
+const PURPLES=['#6420a8','#8d35ea','#ad6bff','#ca9fff','#e6d0ff','#bcb9bf'];
+const paint=bars=>bars.forEach((b,i)=>{b.c=b.rest?5:Math.min(i,5)});
+const share=(n,t)=>{const q=100*n/t;return q<1?'<1%':Math.round(q)+'%'},plural=(n,s)=>n+' '+s+(n===1?'':'s');
+function graph(){const v=VIEWS[got.view],co=got.view==='people',list=graphList(),r=tally(list,v.of),side=v.journals?r.rows.filter(b=>b.k[0]==='~'):[];r.rows=r.rows.filter(b=>!side.includes(b));
+ const top=!got.alt?5:v.journals?12:8,cs=co?coShown(r.rows):null,shown=co?cs.shown:r.rows.length>top+1?r.rows.slice(0,top):r.rows,inn=new Set(shown),rest=r.rows.filter(b=>!inn.has(b));
+ /* co-authors overlap on the same paper, so the others are not added up: their slice is the papers with none of the people shown */
+ const keys=new Set(shown.map(b=>b.k)),none=co?list.filter(p=>{const c=v.of(p);return c.length&&!c.some(([k])=>keys.has(k))}).length:0;
+ const bars=rest.length&&!co?[...shown,{n:rest.reduce((a,x)=>a+x.n,0),label:got.alt&&v.journals?'+ '+rest.length+' more journals':'Others ('+plural(rest.length,v.journals?'journal':'topic')+')',rest:true}]:none?[...shown,{n:none,label:`Others (${plural(rest.length,'co-author')})`,rest:true}]:[...shown],sum=(co?bars:r.rows).reduce((a,b)=>a+b.n,0);
+ if(co)r.used=list.filter(p=>coOf(p).length).length;paint(bars);
+ const hid=got.view==='topics'?list.filter(p=>got.edit.hidden.has(topicOf(p))).length:v.journals?list.filter(p=>got.jour.hidden.has((journalOf(p)||{}).id)).length:0,byHand=list.filter(p=>p.hand).length,miss=r.total-r.used-hid,of=co?r.total:0;
+ for(const b of [...r.rows,...bars])b.text=of?`${b.n} of ${of}`:String(b.n);
+ const sh=new Map(v.journals?list.map(p=>journalOf(p)).filter(j=>j&&j.short).map(j=>[j.key,j.short]):[]);for(const b of [...r.rows,...bars])b.short=sh.get(b.k)||b.label;
+ const lost=picked(got.role,got.aff,true).length,how=!co?'':cs.byHand?' (some chosen by hand)':cs.split?' (some with the same number are in Others)':'';
+ return{v,r,bars,shown,rest,of,sum,co,note:[`Based on ${r.used} of ${r.total} ${nounOf()}${co&&got.co.recent?' since '+SINCE:''}${miss?`; ${miss} ${v.missing}`:''}${hid?`; ${hid} left out by hand`:''}.`,lost?`${lost} more hidden from the list by hand.`:'',side.length?`Not counted as journals: ${side.map(b=>`${b.label} (${b.n})`).join(', ')}.`:'',byHand?`${byHand} added by hand.`:'',co&&rest.length?`Showing ${shown.length} of ${r.rows.length} co-authors${how}.`:'',co&&shown.length>1?`The chart compares these ${shown.length} people with each other. The percentages are out of all ${r.total} papers, and a paper with several of them counts for each.${none?' Others is the papers with none of them.':''}`:'',co&&got.co.hidden.size?`${plural(got.co.hidden.size,'co-author')} left out by hand.`:'',v.note(r.total)].filter(Boolean).join(' ')}}
+/* what the box says when you point at a slice or a small ring */
+const tipOf=(g,b)=>g.co&&b.rest?`${b.text} papers have none of these ${g.shown.length} (${share(b.n,g.of)})`:g.co?`${b.text} ${g.of===1?'paper':'papers'} together (${share(b.n,g.of)})`+(b.years.length?'\n'+(y=>y[0]===y[1]?'In '+y[0]:y[0]+' to '+y[1])([Math.min(...b.years),Math.max(...b.years)])+(got.co.recent?'':', '+b.years.filter(y=>y>=SINCE).length+' in the last 3 years'):''):`${b.n} of ${plural(g.sum,g.v.journals?'journal paper':'paper')} (${share(b.n,g.sum)})`;
+/* the slices as start and end angles, from the top and clockwise. A single slice stops just short of a full turn, or nothing would be drawn */
+const slices=g=>{let a=-Math.PI/2;return g.bars.map(b=>{const s=a,e=a+Math.min(b.n/g.sum,.99999)*2*Math.PI;a=e;return[s,e]})};
+const slicePath=([s,e])=>{const p=(r,x)=>(150+r*Math.cos(x)).toFixed(2)+' '+(150+r*Math.sin(x)).toFixed(2),l=e-s>Math.PI?1:0;return'M'+p(130,s)+'A130 130 0 '+l+' 1 '+p(130,e)+'L'+p(80,e)+'A80 80 0 '+l+' 0 '+p(80,s)+'Z'};
+/* the words in the middle. For co-authors it is the number of people, because their slices do not add up to a number of papers */
+const midOf=g=>g.co?[g.shown.length,(g.rest.length?'top ':'')+(g.shown.length===1?'co-author':'co-authors')]:[g.sum,(g.v.journals?'journal ':'')+(g.sum===1?'paper':'papers')];
+const moreBtn=()=>`<button id="gmore" aria-expanded="${!!got.more}">${got.more?'Close':'See them'}</button>`;
+const tableHtml=g=>{const of=g.of||g.sum,many=g.co?g.rest.slice(0,100):g.rest,name=b=>b.short!==b.label?`<b>${esc(b.short)}</b> <span class="soft">${esc(b.label)}</span>`:esc(b.label);
+ return`<table class="lg" aria-labelledby="gtitle"><tbody>${g.bars.map((b,i)=>`<tr data-g="${i}"><th scope="row"><span class="sw" style="background:var(--c${b.c})"></span>${name(b)}${b.rest?moreBtn():''}</th><td>${b.n}</td><td>${share(b.n,of)}</td></tr>`).join('')}${g.co&&g.rest.length&&!g.bars.some(b=>b.rest)?`<tr><th scope="row" colspan="3"><span class="sw"></span>Others (${plural(g.rest.length,'co-author')})${moreBtn()}</th></tr>`:''}${got.more?many.map(b=>`<tr class="sub2"><th scope="row">${name(b)}</th><td>${b.n}</td><td>${share(b.n,of)}</td></tr>`).join('')+(many.length<g.rest.length?`<tr class="sub2"><th scope="row" colspan="3">and ${g.rest.length-many.length} more</th></tr>`:''):''}</tbody></table>`};
+function ringHtml(g){const cut=slices(g),one=g.bars.length===1?' style="stroke:none"':'';
+ return`<div class="ringrow"><svg viewBox="0 0 300 300" role="img" aria-label="${esc(g.v.title(person.name))}. The numbers are in the table.">${g.bars.map((b,i)=>`<path class="ring" data-g="${i}" d="${slicePath(cut[i])}" fill="var(--c${b.c})"${one}/>`).join('')}<text x="150" y="152" text-anchor="middle" font-size="40" font-weight="700" fill="var(--ink)">${midOf(g)[0]}</text><text x="150" y="176" text-anchor="middle" font-size="16" fill="var(--soft)">${midOf(g)[1]}</text></svg>
+ ${tableHtml(g)}</div>`}
+/* co-authors as one bar, cut into the same pieces and colours as the pie, with the same table under it */
+const segHtml=g=>`<div class="seg" role="img" aria-label="${esc(g.v.title(person.name))}. The numbers are in the table.">${g.bars.map((b,i)=>`<i data-g="${i}" style="flex-grow:${b.n};background:var(--c${b.c})"></i>`).join('')}</div>${tableHtml(g)}`;
+/* topics as bars, the longest one filling the width */
+const barsHtml=g=>`<table class="bars" aria-labelledby="gtitle"><tbody>${g.bars.map((b,i)=>`<tr data-g="${i}"${b.rest?' class="rest"':''}><th scope="row">${esc(b.label)}</th><td><i style="width:${100*b.n/Math.max(...g.bars.map(x=>x.n))}%"></i></td><td>${b.n}</td></tr>`).join('')}</tbody></table>`;
+/* journals as badges, with the short names spelled out underneath */
+const namesOf=g=>g.bars.filter(b=>b.short!==b.label).map(b=>b.short+': '+b.label).join('; ');
+const badgeHtml=g=>`<ul class="badges">${g.bars.map((b,i)=>`<li data-g="${i}"${b.rest?' class="rest"':''}><span>${esc(b.short)}</span><b>${b.n}</b></li>`).join('')}</ul>${namesOf(g)?`<p class="soft">${esc(namesOf(g))}</p>`:''}`;
+const otherHtml=g=>g.co?segHtml(g):g.v.journals?badgeHtml(g):barsHtml(g);
+const GRAPH=`<div id="graphs" class="panel"><h3 id="gtitle"></h3><div class="gtop"><div class="views" role="group" aria-label="Choose a graph">${Object.entries(VIEWS).map(([k,v])=>`<button data-view="${k}">${v.tab}</button>`).join('')}</div><button id="glook" role="switch" aria-checked="false" aria-label="Swap the pie chart for another style" title="Swap the pie chart for another style"><span></span></button></div>
+<div id="gwhen" class="views" role="group" aria-label="Which papers to count"><button data-when="">All years</button><button data-when="1">Last 3 years</button></div><div id="gbars"></div><p id="gnote" class="soft"></p><div id="gshare" class="acts"><button id="gtext">Copy as text</button><button id="gimgcopy">Copy image</button><button id="gimg">Download image</button><button id="gedit"></button></div><div id="ged" class="ed" hidden></div></div>`;
+function drawGraph(){const g=graph(),{v,r,rest,bars,note,co}=g,box=$('gbars');$('gtitle').textContent=v.title(person.name);$('gnote').textContent=note;$('gtext').disabled=$('gimg').disabled=$('gimgcopy').disabled=!bars.length;
+ $('gedit').textContent=got.editing?'Done':'Edit '+v.tab.toLowerCase();$('ged').hidden=!got.editing;
+ for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',b.dataset.view===got.view);
+ $('glook').setAttribute('aria-checked',got.alt);$('gwhen').hidden=!co;for(const b of document.querySelectorAll('[data-when]'))b.setAttribute('aria-pressed',!!b.dataset.when===got.co.recent);
+ box.innerHTML=(!bars.length?'<p>Nothing to show for these papers.</p>':got.alt?otherHtml(g):ringHtml(g))+'<div id="gtip" hidden></div>';
+ if($('gmore'))$('gmore').onclick=()=>{got.more=!got.more;drawGraph();$('gmore').focus()};
+ /* pointing at a slice or a row marks it, and the box follows the pointer */
+ const tip=$('gtip');box.onpointerleave=()=>{tip.hidden=true;for(const e of box.querySelectorAll('.hot'))e.classList.remove('hot')};
+ box.onpointermove=box.onpointerdown=e=>{const t=e.target.closest('[data-g]');box.onpointerleave();if(!t)return;const b=bars[t.dataset.g];for(const x of box.querySelectorAll('[data-g="'+t.dataset.g+'"]'))x.classList.add('hot');if(t.closest('.lg'))return;
+  tip.innerHTML='<b></b><span></span>';tip.firstChild.textContent=b.label;tip.lastChild.textContent=tipOf(g,b);tip.hidden=false;
+  const q=box.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(e.clientX-q.left+14,q.width-tip.offsetWidth))+'px';tip.style.top=e.clientY-q.top+18+'px'}}
+/* for a CV: every journal, or the topics and co-authors showing */
+const graphText=()=>{const g=graph();return(got.view==='journals'||got.view==='topics'&&got.more?g.r.rows:g.co?[...g.shown,...(got.more?g.rest.slice(0,100):[])]:g.bars).map(b=>`${b.label.replace(/^Others \((.*)\)$/,(m,x)=>b.rest?'Others, '+x:m)} (${b.text})`).join(', ')};
+/* the image is drawn separately, always on white, so it suits a document */
+function graphImage(){const g=graph(),{v,bars,note,rest,of,sum,co}=g,W=1000,pad=32,C=PURPLES,c=document.createElement('canvas'),x=c.getContext('2d'),font=(s,w=400)=>x.font=w+' '+s+'px "Red Hat Text",Arial,sans-serif';
+ const fit=(s,w)=>{if(x.measureText(s).width<=w)return s;while(s&&x.measureText(s+'…').width>w)s=s.slice(0,-1);return s.trim()+'…'};
+ const wrap=s=>{const o=[''];for(const w of s.split(' ')){const l=o[o.length-1],t=l?l+' '+w:w;if(x.measureText(t).width>W-2*pad)o.push(w);else o[o.length-1]=t}return o};
+ font(14);const lines=[...(got.alt&&v.journals&&namesOf(g)?wrap(namesOf(g)):[]),...wrap(note)];font(18,600);let bx=pad,by=0;
+ /* journal badges sit side by side, and go on a new row when the line is full */
+ const spots=got.alt&&v.journals?bars.map(b=>{const t=fit(b.short,420),w=Math.max(60,x.measureText(t).width+32);if(bx+w>W-pad&&bx>pad){bx=pad;by++}const s={b,t,w,x:bx,row:by};bx+=w+14;return s}):[];
+ const bare=co&&rest.length&&!bars.some(b=>b.rest),rows=bars.length+(bare?1:0),tall=got.alt?co?70+rows*42:v.journals?(by+1)*88:bars.length*38:Math.max(290,rows*42);
+ const H=pad+44+tall+16+lines.length*20+pad-8;c.width=W*2;c.height=H*2;x.scale(2,2);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='middle';
+ const say=(s,px,py,col='#361a54',al='left')=>{x.fillStyle=col;x.textAlign=al;x.fillText(s,px,py)},y0=pad+44;
+ font(24,600);say(fit(v.title(person.name),W-2*pad),pad,pad+10);
+ if(got.alt&&v.journals)for(const s of spots){const y=y0+6+s.row*88,cx=s.x+s.w/2;x.lineWidth=2;x.strokeStyle=s.b.rest?'#bcb9bf':'#993bff';x.beginPath();x.roundRect(s.x+1,y,s.w-2,40,10);x.stroke();font(18,s.b.rest?400:600);say(s.t,cx,y+21,s.b.rest?'#5f4a78':'#361a54','center');font(18,600);say(s.b.n,cx,y+58,'#361a54','center')}
+ else if(got.alt&&!co){font(16);const lw=Math.min(440,Math.max(...bars.map(b=>x.measureText(b.label).width)))+1,x0=pad+lw+16,bw=W-pad-52-x0,big=Math.max(...bars.map(b=>b.n));
+  bars.forEach((b,i)=>{const y=y0+i*38+19,w=Math.max(3,bw*b.n/big);font(16);say(fit(b.label,lw),pad,y,b.rest?'#5f4a78':'#361a54');x.fillStyle=b.rest?'#bcb9bf':'#993bff';x.beginPath();x.roundRect(x0,y-10,w,20,[0,4,4,0]);x.fill();font(16,600);say(b.n,x0+w+10,y)})}
+ else{if(co&&got.alt){const all=W-2*pad-3*(bars.length-1);let sx=pad;x.save();x.beginPath();x.roundRect(pad,y0+6,W-2*pad,44,8);x.clip();for(const b of bars){const w=all*b.n/sum;x.fillStyle=C[b.c];x.fillRect(sx,y0+6,w,44);sx+=w+3}x.restore()}
+  else{const top=y0+(tall-270)/2-10,cut=slices(g);x.save();x.translate(pad-15,top);cut.forEach((s,i)=>{const p=new Path2D(slicePath(s));x.fillStyle=C[bars[i].c];x.fill(p);if(bars.length>1){x.strokeStyle='#fff';x.lineWidth=3;x.stroke(p)}});
+   font(40,700);say(midOf(g)[0],150,142,'#361a54','center');font(16);say(midOf(g)[1],150,172,'#5f4a78','center');x.restore();}
+  const x0=got.alt?pad:pad+300,y1=got.alt?y0+66:y0+(tall-rows*42)/2;if(bare){font(16);say('Others ('+plural(rest.length,'co-author')+')',x0+26,y1+bars.length*42+21,'#5f4a78')}bars.forEach((b,i)=>{const y=y1+i*42+21;x.fillStyle=C[b.c];x.beginPath();x.roundRect(x0,y-7,14,14,4);x.fill();
+   font(16,b.short!==b.label?600:400);const s=fit(b.short,460);say(s,x0+26,y);if(b.short!==b.label){const w=x.measureText(s).width;font(15);say(fit(b.label,470-w),x0+34+w,y,'#5f4a78')}
+   font(16,600);say(b.n,W-pad-62,y,'#361a54','right');font(16);say(share(b.n,of||sum),W-pad,y,'#5f4a78','right');x.fillStyle='#ddbdff';x.fillRect(x0,y+20,W-pad-x0,1)})}
+ font(14);lines.forEach((l,i)=>say(l,pad,y0+tall+26+i*20,'#5f4a78'));return c}
+/* the numbers cannot be typed in: they always come from the papers */
+const redraw=()=>{drawFilters();$('gcopy').disabled=$('gbib').disabled=!picked().length;drawList();drawGraph()};
+/* a menu that is set to a name being changed keeps pointing at it */
+const follow=(f,key,p,change)=>{const on=p&&got[f]===key(p);change();if(on)got[f]=key(p)};
+/* journals and co-authors: a row each, with a name to change (journals only) and Hide */
+function drawRows(){const co=got.view==='people',set=co?got.co.hidden:got.jour.hidden,m=new Map();
+ for(const p of graphList())for(const[k,name,full]of co?new Map(coOf(p).map(x=>[x[0],x])).values():(j=>j&&j.id?[[j.id,j.short,p.venue]]:[])(journalOf(p))){const e=m.get(k)||{k,name,full,n:0,p};e.n++;m.set(k,e)}
+ const rows=[...m.values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name)),up=co?new Set(graph().shown.map(b=>b.k)):null,
+  putBtn=(x,i)=>!up||set.has(x.k)?'':`<button data-put="${i}" aria-label="${up.has(x.k)?'Move':'Show'} ${esc(x.name)}${up.has(x.k)?' to Others':''}">${up.has(x.k)?'Move to Others':'Add to chart'}</button>`;
+ $('ged').innerHTML=`<p class="soft" style="margin-top:0">${co?'The chart has room for 5 people. Add someone, move someone to Others, or hide them to leave them out.':'Type over a name to change it. Two journals with the same name are counted as one.'} The numbers come from the papers in the list. Your changes are only for copying, and are not saved.</p>`
+  +rows.map((x,i)=>`<div class="edr${set.has(x.k)?' off':''}">${co?`<span>${esc(x.name)}</span>`:`<input data-jn="${i}" value="${esc(x.name)}" aria-label="Name for ${esc(x.full)}" title="${esc(x.full)}">`}<b>${x.n}</b><span class="leb">${putBtn(x,i)}<button data-off="${i}" aria-label="${set.has(x.k)?'Show':'Hide'} ${esc(x.name)}">${set.has(x.k)?'Show':'Hide'}</button></span></div>`).join('')+'<p style="margin-bottom:0"><button id="gundo">Undo all changes</button></p>';
+ $('gundo').onclick=()=>{set.clear();got.co.put.clear();if(!co)got.jour.names.clear();redraw();drawRows();$('gundo').focus()};
+ for(const i of $('ged').querySelectorAll('[data-jn]'))i.oninput=()=>{const x=rows[i.dataset.jn],n=i.value.trim();follow('venue',venueKeyOf,x.p,()=>n&&n!==(SHORTS.get(x.k)||x.full)?got.jour.names.set(x.k,n):got.jour.names.delete(x.k));redraw()};
+ for(const b of $('ged').querySelectorAll('[data-put]'))b.onclick=()=>{const k=rows[b.dataset.put].k;got.co.put.set(k,!up.has(k));redraw();drawRows();$('ged').querySelector(`[data-put="${b.dataset.put}"]`)?.focus()};
+ for(const b of $('ged').querySelectorAll('[data-off]'))b.onclick=()=>{const k=rows[b.dataset.off].k;set.has(k)?set.delete(k):set.add(k);redraw();drawRows();$('ged').querySelector(`[data-off="${b.dataset.off}"]`)?.focus()}}
+function drawEditor(){if(got.view!=='topics')return drawRows();const e=got.edit,l=picked(),by=new Map(),open=new Set([...document.querySelectorAll('#ged details[open]')].map(d=>d.dataset.t));
+ for(const p of l){const t=topicOf(p);by.has(t)||by.set(t,[]);by.get(t).push(p)}
+ const ids=[...by.keys()].sort((a,b)=>!a-!b||by.get(b).length-by.get(a).length||topicName(a).localeCompare(topicName(b))),real=ids.filter(Boolean);
+ const row=t=>{const ps=by.get(t),off=e.hidden.has(t);return`<div class="edr${off?' off':''}">${t?`<input data-name="${esc(t)}" value="${esc(topicName(t))}" aria-label="Topic name">`:'<span>No topic</span>'}<b>${ps.length}</b>${t?`<button data-hide="${esc(t)}">${off?'Show':'Hide'}</button>`:'<span></span>'}
+  <details data-t="${esc(t)}"${open.has(t)?' open':''}><summary>${ps.length===1?'See the paper':'See the papers'}, or move ${ps.length===1?'it':'one'}</summary>${ps.map(p=>`<div class="mv"><span>${esc(p.title)}${p.year?' ('+p.year+')':''}</span><select data-move="${l.indexOf(p)}" aria-label="Topic of this paper">${real.map(x=>`<option value="${esc(x)}"${x===t?' selected':''}>${esc(topicName(x))}</option>`).join('')}${t?'':'<option value="" selected>No topic</option>'}<option value="+">+ New topic</option></select></div>`).join('')}</details></div>`};
+ $('ged').innerHTML=`<p class="soft" style="margin-top:0">Type over a name to change it. Two topics with the same name are counted as one. Your changes are only for copying: they are not saved, and go when you reload the page or look someone up.</p>${ids.map(row).join('')}<p style="margin-bottom:0"><button id="gundo">Undo all changes</button></p>`;
+ $('gundo').onclick=()=>{got.edit=noEdits();redraw();drawEditor();$('gundo').focus()};
+ const again=q=>{redraw();drawEditor();document.querySelector(q)?.focus()};
+ for(const i of $('ged').querySelectorAll('[data-name]'))i.oninput=()=>{const t=i.dataset.name,n=i.value.trim();
+  /* an emptied name goes back to the original one. The boxes are not redrawn while someone types */
+  follow('topic',topicKey,by.get(t)[0],()=>n&&n!==t?e.names.set(t,n):e.names.delete(t));for(const o of $('ged').querySelectorAll('option'))if(o.value===t)o.textContent=topicName(t);redraw()};
+ for(const b of $('ged').querySelectorAll('[data-hide]'))b.onclick=()=>{const t=b.dataset.hide;e.hidden.has(t)?e.hidden.delete(t):e.hidden.add(t);again(`[data-hide="${CSS.escape(t)}"]`)};
+ for(const s of $('ged').querySelectorAll('[data-move]'))s.onchange=()=>{let t=s.value;const p=l[s.dataset.move];if(t==='+')t='New topic '+ ++e.made;e.moved.set(p,t);
+  again(/^New topic \d+$/.test(t)&&s.value==='+'?`[data-name="${CSS.escape(t)}"]`:`[data-move="${s.dataset.move}"]`)}}
+function wireGraph(){const both=()=>{drawGraph();if(got.editing)drawEditor()};$('glook').onclick=()=>{got.alt=!got.alt;got.more=false;both()};for(const b of document.querySelectorAll('[data-when]'))b.onclick=()=>{got.co.recent=!!b.dataset.when;both()};$('gedit').onclick=()=>{got.editing=!got.editing;drawGraph();if(got.editing)drawEditor()};
+ /* the picture is handed over as a promise, because Safari only allows copying straight after the click */
+ $('gimgcopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise((y,n)=>graphImage().toBlob(f=>f?y(f):n(Error('no image')),'image/png'))})])}catch{ok=false}flash($('gimgcopy'),ok?'Copied':'Blocked: use Download','Copy image')};
+ for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{got.view=b.dataset.view;got.more=false;both()};
+ $('gtext').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(graphText())}catch{ok=false}flash($('gtext'),ok?'Copied':'Copying was blocked','Copy as text')};
+ $('gimg').onclick=()=>{const name=slug(person.name)+'-'+VIEWS[got.view].file+'.png';graphImage().toBlob(f=>{if(!f)return flash($('gimg'),'The image could not be made','Download image');
+  const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)})}}
+/* ---- Tour. Part 1 explains the page, part 2 what appears after a lookup. The browser remembers only that a part was seen ---- */
+const TOUR={1:[
+ ['#pane-pub .tools','Find papers','Search, or choose a person or a year.',()=>tab('pub')],
+ ['#pane-pub .acts','Take the list with you','Copy the papers showing for Word or email, or download them as BibTeX.',()=>tab('pub')],
+ ['#pane-new .tools.two','Look up anyone','On the People tab, enter a name and ORCID iD to get that person’s papers. You do not need an account.',()=>tab('new')],
+ ['#plist ul:first-of-type li','Group members','Click a name to see their papers. {update} searches for newer ones.',()=>tab('new')],
+ ['#plist ul:nth-of-type(2) li','Also published with MSSL','Their MSSL papers are here, but their newest papers name other places, so they are checked once a year. {join} moves someone to Group members, for editors.',()=>tab('new')],
+ ['#upall','For editors','This finds and adds new papers for all group members. It opens GitHub with everything filled in: press Create there once.',()=>tab('new')]],
+2:[
+ ['#fbox','Narrow the list','Choose first-author papers, an affiliation, a topic or a journal, or search. They work together.'],
+ ['#gledit','Tidy it up','Edit list hides papers or changes their order within a year. Nothing changes on the website. Check the list before you use it, because papers can be missing from the public records.'],
+ ['#addone','Something missing?','Add one paper by hand here, or paste many just below: in Google Scholar, tick the papers, choose Export, then BibTeX. This only changes your copy.'],
+ ['#addsite .confirm','For editors: add to the website','Untick any wrong paper first. The button opens GitHub with everything filled in: press Create there once.'],
+ ['#graphs .views','See the bigger picture','Topics, journals and co-authors of the papers in your list. If a topic or a name is wrong, press Edit.'],
+ ['#gshare','Use it in your CV','Copy the result as text or as an image. Your changes are not saved, so copy it before you leave.']]};
+const seen={get:n=>{try{return localStorage.getItem('plasma-tour-'+n)}catch{return seen[n]}},set:n=>{seen[n]='1';try{localStorage.setItem('plasma-tour-'+n,'1')}catch{}}};
+function offer(n){const b=$('offer'+n);if(!b)return;b.hidden=!!seen.get(n);if(b.hidden)return;
+ b.innerHTML=`<span>${n===1?'New here? See how it works in under a minute.':'First lookup? See what you can do with this list.'}</span><button class="primary">Start tour</button><button>Skip</button>`;
+ const[go,skip]=b.querySelectorAll('button');go.onclick=()=>startTour(n);skip.onclick=()=>skipTour()}
+/* skipping means no more offers at all; finishing part 1 still leaves the offer of part 2 */
+const skipTour=()=>{seen.set(1);seen.set(2);offer(1);offer(2)};
+function startTour(n){/* a step is left out if its part is not on the page */
+ const steps=TOUR[n].filter(s=>document.querySelector(s[0])),card=$('card'),ring=$('ring'),from=document.activeElement;let i=0;
+ const place=()=>{const r=document.querySelector(steps[i][0]).getBoundingClientRect(),g=8,W=document.documentElement.clientWidth,H=innerHeight,t=Math.max(4,r.top-g),b=Math.min(H-4,r.bottom+g),l=Math.max(4,r.left-g),e=Math.min(W-4,r.right+g);
+  Object.assign(ring.style,{top:t+'px',left:l+'px',width:e-l+'px',height:Math.max(0,b-t)+'px'});const ch=card.offsetHeight,y=b+12+ch<=H?b+12:t-12-ch>=0?t-12-ch:H-ch-12;
+  card.style.top=Math.max(8,y)+'px';card.style.left=Math.max(12,Math.min(l,W-card.offsetWidth-12))+'px'};
+ const show=()=>{const[sel,title,text,before]=steps[i];if(before)before();$('ctitle').textContent=title;$('ctext').innerHTML=esc(text).replace(/\{(update|join)\}/g,(_,k)=>`<span role="img" aria-label="${k==='join'?'The person with a plus':'The round arrow'}">${icon(k)}</span>`);$('cnum').textContent=i+1+' of '+steps.length;$('cback').hidden=!i;$('cnext').textContent=i===steps.length-1?'Done':'Next';$('cskip').hidden=i===steps.length-1;
+  const el=document.querySelector(sel);el.scrollIntoView({block:el.offsetHeight>innerHeight*.5?'start':'center',behavior:'instant'});place();$('cnext').focus()};
+ const end=()=>{removeEventListener('resize',place);removeEventListener('scroll',place,true);ring.hidden=true;card.oncancel=null;if(card.open)card.close();if(from&&from.isConnected&&from.offsetParent)from.focus({preventScroll:true})};
+ $('cnext').onclick=()=>{if(++i<steps.length)return show();seen.set(n);if(n===2)seen.set(1);end();offer(1);offer(2)};$('cback').onclick=()=>{if(i){i--;show()}};
+ $('cskip').onclick=()=>{end();skipTour()};card.oncancel=e=>{e.preventDefault();end();skipTour()};
+ ring.hidden=false;card.showModal();addEventListener('resize',place);addEventListener('scroll',place,true);show()}
+/* the Tour button starts the part that fits what is on the screen */
+$('tour').onclick=()=>startTour(!$('pane-new').hidden&&!$('new').hidden?2:1);offer(1);
 const isMember=()=>people.some(m=>oid(m.orcid)===person.orcid);
 /* the Action looks the papers up itself, so only the person and any exceptions are sent */
 const issueUrl=(who,body)=>`https://github.com/${REPO}/issues/new?title=${encodeURIComponent('Add papers: '+who)}&body=${encodeURIComponent(body)}`;
-const PRESS='Now press Create in the GitHub tab. The website updates a few minutes later.',EDITORS='For editors: opens GitHub with everything filled in. Press Create there once.',BLOCKED='The browser blocked the GitHub tab. Allow pop-ups for this page and try again.';
-function drawNew(msg){const box=$('new'),xs=[...found.values()].sort((a,b)=>b.year-a.year),of=k=>xs.filter(x=>kindOf(x)===k),main=of('main');box.hidden=false;
- const row=x=>`<label>${x.doi?`<input type="checkbox" data-k="${esc(x.key)}"${x.on?' checked':''}>`:''}<span>${x.authors.map(n=>isBy(person.name,n)?`<b>${esc(cite(n))}</b>`:esc(cite(n))).join(', ')}, ${esc(x.title)}${x.venue?', '+esc(x.venue):''}${x.year?', '+x.year:''}${x.doi?`, <a href="https://doi.org/${esc(encodeURI(x.doi))}" target="_blank" rel="noopener">${esc(x.doi)}</a>`:''}</span></label>`;
- const fold2=(l,h)=>{return l.length?`<details><summary>${h} (${l.length})</summary>${l.map(row).join('')}</details>`:''};
- const mssl=siteMssl+xs.filter(x=>x.affil==='yes').length,can=isMember()||mssl>0;
- box.innerHTML=`<h2>${esc(person.name)}</h2>`+(msg?`<p><b>${esc(msg)}</b></p>`:'')+GET+'<h3>Add to the website</h3>'
-  +(mssl?`<p>${main.length} new MSSL paper${main.length===1?'':'s'} to add.${onSite?` ${onSite} already on the website.`:''}${elsewhere?` ${elsewhere} left out because they list another affiliation.`:''}</p>`:'<p>No paper by this person is recorded as listing MSSL, so there is nothing to add automatically.</p>')
-  +(can?'<div class="acts confirm"><button id="ok"></button></div><p class="soft">'+EDITORS+'</p>':'')
-  +fold2(main.filter(x=>!x.bare),'Optional: see the new papers. Untick a wrong one to leave it out here and in the list above')+fold2(main.filter(x=>x.bare),'Optional: papers where the record only says “University College London”. Counted as MSSL')
-  +fold2(of('unknown'),'Not added: no affiliation recorded')+fold2(of('dept'),'Not added: UCL, but MSSL is not named')+fold2(of('abstract'),'Not added: conference abstracts')+fold2(of('nodoi'),'Not added: no DOI');
- wireGet();const add=()=>xs.filter(x=>x.on&&kindOf(x)!=='main').map(x=>x.doi),skip=()=>main.filter(x=>!x.on).map(x=>x.doi);
- const label=()=>{if(!can)return;const n=xs.filter(x=>x.on).length,p=n===1?'1 paper':`all ${n} papers`;$('ok').textContent=isMember()?(n?`Add ${p}`:skip().length?'Save my choices':'Nothing new to add'):n?`Add ${person.name} and ${p}`:`Add ${person.name}`;$('ok').disabled=isMember()&&!n&&!skip().length};label();
- box.onchange=e=>{if(e.target.name==='scope'){got.scope=e.target.value;return drawGet()}const x=found.get(e.target.dataset.k);if(x){x.on=e.target.checked;label();drawGet()}};if(!can)return;
+const PRESS='Now press Create in the GitHub tab. The website updates a few minutes later.',BLOCKED='The browser blocked the GitHub tab. Allow pop-ups for this page and try again.';
+function drawNew(msg){const box=$('new'),all=()=>[...found.values()].sort((a,b)=>b.year-a.year),of=k=>all().filter(x=>kindOf(x)===k),who=person;box.hidden=false;
+ const row=x=>`<label><input type="checkbox" data-k="${esc(x.key)}"${x.on?' checked':''}><span>${x.authors.map(n=>isBy(person.name,n)?`<b>${esc(cite(n))}</b>`:esc(cite(n))).join(', ')}, ${esc(x.title)}${x.venue?', '+esc(x.venue):''}${x.year?', '+x.year:''}${x.doi?`, <a href="https://doi.org/${esc(encodeURI(x.doi))}" target="_blank" rel="noopener">${esc(x.doi)}</a>`:''}${x.byTitle?' <span class="soft">(DOI found by title)</span>':''}</span></label>${x.look&&x.look.maybe&&!x.doi?maybeRow(x):''}`;
+ const maybeRow=x=>{const c=x.look.maybe;return`<div class="may"><span>Same paper? ${esc(c.title)}${c.venue?', '+esc(c.venue):''}${c.year?', '+c.year:''}, <a href="https://doi.org/${esc(encodeURI(c.doi))}" target="_blank" rel="noopener">${esc(c.doi)}</a></span><button data-same="${esc(x.key)}">Yes, use this DOI</button><button data-other="${esc(x.key)}">No</button></div>`};
+ /* a list that was open stays open when the lists are drawn again */
+ const fold2=(l,h,tail='')=>{return l.length?`<details data-h="${esc(h)}"><summary>${h} (${l.length})${tail}</summary>${l.map(row).join('')}</details>`:''},refill=(el,html)=>{const open=[...el.querySelectorAll('details[open]')].map(d=>d.dataset.h);el.innerHTML=html;for(const d of el.querySelectorAll('details'))d.open=open.includes(d.dataset.h)};
+ const mssl=siteMssl+all().filter(x=>x.affil==='yes').length,can=isMember()||mssl>0;
+ const m=people.find(q=>oid(q.orcid)===person.orcid),note=lately(person.rows);
+ box.innerHTML=`<h2>${esc(person.name)}</h2>`+(note?`<p id="late">${esc(note)}</p>`:'')+(person.saved?`<p class="soft">Saved on ${niceDate(person.saved)}. <button id="fresh">Check for newer</button></p>`:'')+(m?`<p class="soft">Listed under ${inGroup(m)?'Group members':'Also published with MSSL'}. <button id="regroup" title="For editors: opens GitHub, press Create there">Move to ${inGroup(m)?'Also published with MSSL':'Group members'}</button> <span id="rmsg" role="status"></span></p>`:'')+(msg?`<p><b>${esc(msg)}</b></p>`:'')+'<div id="offer2" class="offer" hidden></div>'+GET+GRAPH;
+ /* the slots "addsite" and "notadded" are in GET, so they exist only after the line above. Both are inside this box, so the ticks are still noticed below */
+ $('addsite').innerHTML='<h3>Add to the website</h3>'
+  +(mssl?`<p><span id="mainsum"></span>${onSite?` ${onSite} already on the website.`:''}${elsewhere?` ${elsewhere} left out because they list another affiliation.`:''}</p>`:'<p>No paper by this person is recorded as listing MSSL, so there is nothing to add automatically.</p>')
+  +(can?'<div class="acts confirm"><button id="ok" title="For editors: opens GitHub, press Create there"></button></div><p id="okmsg" role="status" style="font-weight:600;margin:6px 0"></p>':'')
+  +'<div id="mainlists"></div>';
+ $('notadded').innerHTML='<div id="nalists"></div><div id="dfind"><div class="acts"><button id="dgo">Find missing DOIs</button><span id="dmsg" class="soft" role="status"></span></div></div>'
+  +'<div id="nodoi" hidden><p class="soft">The website finds papers by DOI, so it cannot add the ticked papers without one by itself. Copy their BibTeX, then paste it at the end of papers.bib. This is for editors.</p><div class="acts"><button id="ndcopy"></button><a href="https://github.com/'+REPO+'/edit/HEAD/papers.bib" target="_blank" rel="noopener">Open papers.bib</a></div></div>';
+ const met=new Set(),drawLists=()=>{const nd=of('nodoi'),by=f=>nd.filter(x=>f(x.look||{})),main=of('main'),todo=by(l=>!l.none&&!l.maybe).length;
+  refill($('nalists'),fold2(of('unknown'),'Not added: no affiliation recorded')+fold2(of('dept'),'Not added: UCL, but MSSL is not named')+fold2(of('abstract'),'Not added: conference abstracts and talks')
+   +fold2(by(l=>l.maybe),'No DOI: possible match, please check')+fold2(by(l=>l.none),'No DOI found')+fold2(by(l=>l.failed),'No DOI: not checked, the search failed')+fold2(by(l=>!l.maybe&&!l.none&&!l.failed),'Not added: no DOI'));
+  refill($('mainlists'),fold2(main.filter(x=>!x.bare),'Names MSSL','')+fold2(main.filter(x=>x.bare),'Only says “University College London”','. Counted as MSSL, please check'));
+  /* a short list starts open, so an editor sees what the button adds. After that it stays as the reader left it */
+  for(const d of $('mainlists').children)if(!met.has(d.dataset.h)){met.add(d.dataset.h);d.open=main.length<=5}
+  if($('mainsum'))$('mainsum').textContent=main.length?`${main.length} MSSL paper${main.length===1?' is':'s are'} not on the website yet.`:'No new MSSL papers found.';$('dgo').hidden=!todo;if(!$('dgo').disabled)$('dgo').textContent=by(l=>l.failed).length?'Try again':'Find missing DOIs';$('dfind').hidden=!todo&&!$('dmsg').textContent};drawLists();
+ const noDoi=()=>all().filter(x=>x.on&&!x.doi),ndName=()=>'Copy BibTeX of '+noDoi().length+(noDoi().length===1?' paper':' papers'),drawNoDoi=()=>{$('nodoi').hidden=!noDoi().length;$('ndcopy').textContent=ndName()};drawNoDoi();
+ $('ndcopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText('\n'+bibText(noDoi().map(x=>({...x,raw:toBib(x).replace(/\}$/,'  affil = {yes},\n}')}))))}catch{ok=false}flash($('ndcopy'),ok?'Copied':'Copying was blocked',ndName())};
+ if(m)$('regroup').onclick=()=>{$('rmsg').textContent=askMove(m,!inGroup(m))};
+ if(person.saved)$('fresh').onclick=()=>lookUp(true);
+ wireGet();offer(2);const add=()=>all().filter(x=>x.on&&x.doi&&(x.byTitle||kindOf(x)!=='main')).map(x=>x.doi),skip=()=>of('main').filter(x=>!x.on).map(x=>x.doi);
+ const label=()=>{if(!can)return;const n=all().filter(x=>x.on&&x.doi).length,p=n===1?'1 paper':`all ${n} papers`;$('ok').textContent=isMember()?(n?`Add ${p}`:skip().length?'Save my choices':'Nothing new to add'):n?`Add ${person.name} and ${p}`:`Add ${person.name}`;$('ok').disabled=isMember()&&!n&&!skip().length};label();
+ const refresh=()=>{drawLists();label();drawNoDoi();drawGet()},WENT={main:'ready to add to the website',unknown:'in “no affiliation recorded”',dept:'in “UCL, but MSSL is not named”',abstract:'in the conference abstracts',site:'already on the website',twice:'already in the list under another title',ignored:'left out earlier by an editor'},
+  tell=m=>Object.keys(m).map(k=>m[k]+' '+WENT[k]).join(', ');
+ /* one search a second, one at a time, so Crossref does not refuse them */
+ $('dgo').onclick=async()=>{const b=$('dgo'),todo=of('nodoi').filter(x=>!x.look||x.look.failed),went={};let fails=0,n=0;b.disabled=true;b.textContent='Searching…';
+  for(const[k,x]of todo.entries()){if(person!==who||!b.isConnected)return;$('dmsg').textContent=`Checking ${k+1} of ${todo.length}`;
+   /* after 3 failures in a row the rest would fail too */
+   if(fails>2){x.look={failed:true};continue}
+   try{const r=await askTitle(x);if(person!==who||!b.isConnected)return;fails=0;if(r.same){const w=giveDoi(x,r.same);went[w]=(went[w]||0)+1;n++}else x.look=r}catch{fails++;x.look={failed:true}}
+   if(k<todo.length-1&&fails<3)await wait(window.PAUSE??1000)}
+  if(person!==who||!b.isConnected)return;
+  const c=f=>of('nodoi').filter(x=>x.look&&x.look[f]).length;b.disabled=false;
+  $('dmsg').textContent=`${n} DOI${n===1?'':'s'} found${n?' ('+tell(went)+')':''}. ${c('maybe')} to check, ${c('none')} not found${c('failed')?`, ${c('failed')} not checked because Crossref did not answer`:''}.`;refresh()};
+ $('nalists').onclick=e=>{const d=e.target.dataset,x=found.get(d.same||d.other);if(!x||!x.look||!x.look.maybe)return;
+  if(d.same)$('dmsg').textContent='DOI added. The paper is now '+WENT[giveDoi(x,x.look.maybe)]+'.';else{x.look={none:true};$('dmsg').textContent='Moved to “No DOI found”.'}refresh()};
+ box.onchange=e=>{const x=found.get(e.target.dataset.k);if(x){x.on=e.target.checked;label();drawNoDoi();drawGet()}};if(!can)return;
  $('ok').onclick=()=>{const u=issueUrl(person.name,`name: ${person.name}\norcid: ${person.orcid}\n\nadd:\n${add().join('\n')}\n\nskip:\n${skip().join('\n')}\n`);
-  $('nerr').textContent=u.length>7000?'Too many changes to the ticks for one go. Change fewer and try again.':window.open(u,'_blank')?PRESS:BLOCKED}}
-function drawPeople(){$('plist').innerHTML='<ul class="people">'+people.map((m,i)=>`<li><b>${esc(m.name)}</b><span class="soft">${m.orcid?`<a href="https://orcid.org/${esc(m.orcid)}" target="_blank" rel="noopener">${esc(m.orcid)}</a>`:'no ORCID iD'} · ${papers.filter(p=>p.title&&p.affil!=='no'&&p.who.has(m.name)).length} on the website</span>${m.orcid?`<button data-i="${i}">Check for new</button>`:''}</li>`).join('')+'</ul>'}
-$('plist').onclick=e=>{const m=people[e.target.dataset.i];if(m){$('nname').value=m.name;$('norcid').value=m.orcid;$('check').onclick();$('tab-new').scrollIntoView()}};
+  $('okmsg').textContent=u.length>7000?'Too many changes to the ticks for one go. Change fewer and try again.':window.open(u,'_blank')?PRESS:BLOCKED}}
+/* the Action writes the choice into the group column of people.csv */
+const askMove=(m,yes)=>window.open(issueUrl(`move ${m.name}`,`group: ${yes?'yes':'no'}\nname: ${m.name}\norcid: ${oid(m.orcid)}\n`),'_blank')?PRESS:BLOCKED;
+const ICON={update:'<path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/>',join:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 12-5"/><path d="M18 14v7M14.5 17.5h7"/>'},icon=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+function drawPeople(){const does=(k,i,label)=>`<button class="ic" data-${k==='join'?'g':'u'}="${i}" title="${esc(label)}" aria-label="${esc(label)}">${icon(k)}</button>`;
+ const row=(m,i)=>{const o=oid(m.orcid),there=inGroup(m),note=lately((index0[o]||{}).papers);
+  return`<li>${o||!there?`<button class="nm" data-i="${i}">${esc(m.name)}</button>`:`<b>${esc(m.name)}</b>`}<span class="soft">${m.orcid?`<a href="https://orcid.org/${esc(m.orcid)}" target="_blank" rel="noopener">${esc(m.orcid)}</a>`:'no ORCID iD'} · ${papers.filter(p=>p.title&&p.affil!=='no'&&p.who.has(m.name)).length} on the website</span>${o?there?does('update',i,`Check for newer papers by ${m.name}`):does('join',i,`Move ${m.name} to Group members`):''}${note?`<span class="soft late">${esc(note)}</span>`:''}</li>`};
+ const all=people.map((m,i)=>[inGroup(m),row(m,i)]),list=f=>'<ul class="people">'+all.filter(x=>x[0]===f).map(x=>x[1]).join('')+'</ul>';
+ $('plist').innerHTML=list(true)+(all.some(x=>!x[0])?`<h2>Also published with MSSL</h2>`+list(false):'')+'<p id="gmsg" class="soft" role="status"></p>'}
+$('plist').onclick=e=>{const d=(e.target.closest('button')||{dataset:{}}).dataset,m=people[d.i??d.g??d.u];if(!m)return;
+ if(d.g){$('gmsg').textContent=askMove(m,true);return}
+ /* not in the group: their papers on the website, without a search */
+ if(!inGroup(m)){tab('pub');$('q').value=$('yr').value='';$('who').value=m.name;draw();$('tab-pub').scrollIntoView();return}
+ $('nname').value=m.name;$('norcid').value=m.orcid;lookUp(!!d.u);$('tab-new').scrollIntoView()};
 $('upall').onclick=()=>{$('upmsg').textContent=window.open(issueUrl('everyone','everyone\n'),'_blank')?PRESS:BLOCKED};
 /* suggest people: MSSL co-authors on the members' own papers, so mostly this group and not all of MSSL */
 let mates=[];
-$('find').onclick=async()=>{const say=t=>{$('ferr').textContent=t},ms=people.filter(m=>oid(m.orcid)),seen=new Map();let missed=0;if(!ms.length)return say('Add one person first. Their co-authors are then suggested here.');
+$('find').onclick=async()=>{const say=t=>{$('ferr').textContent=t},ms=people.filter(m=>oid(m.orcid)&&inGroup(m)),seen=new Map();let missed=0;if(!ms.length)return say('Add one person first. Their co-authors are then suggested here.');
  $('find').disabled=true;$('mates').hidden=true;
- for(const[i,m]of ms.entries()){say(`Searching ${i+1} of ${ms.length}…`);let l;try{l=await fromOpenAlex(oid(m.orcid));if(l.partial)missed++}catch{missed++;continue}
+ for(const[i,m]of ms.entries()){say(`Searching ${i+1} of ${ms.length}…`);let l;try{l=((await fromSaved(oid(m.orcid)))||[])[1]||await fromOpenAlex(oid(m.orcid));if(l.partial)missed++}catch{missed++;continue}
   for(const w of l)if(!isAbstract(w))for(const a of w.mates){if(!a.orcid||!/^\S+( \S+)+$/.test(a.name)||a.name.length>80)continue;const s=seen.get(a.orcid)||{...a,works:new Set(),last:0};s.works.add(titleKey(w.title));s.last=Math.max(s.last,w.year);seen.set(a.orcid,s)}}
  $('find').disabled=false;if(missed===ms.length&&!seen.size)return say('OpenAlex could not be reached. Try again later.');
- const ids=new Set(ms.map(m=>oid(m.orcid)));mates=[...seen.values()].filter(a=>!ids.has(a.orcid)).sort((a,b)=>b.works.size-a.works.size);mates.forEach(a=>a.on=false);
+ const ids=new Set(people.map(m=>oid(m.orcid)));mates=[...seen.values()].filter(a=>!ids.has(a.orcid)).sort((a,b)=>b.works.size-a.works.size);mates.forEach(a=>a.on=false);
  $('find').disabled=true;say('Checking subjects…');const unsure=await addSubjects(mates);$('find').disabled=false;
  say([missed?'Some searches failed, so people may be missing.':'',unsure?'Some subjects could not be checked. Those people are in the last list.':''].filter(Boolean).join(' '));drawMates()};
 /* subject of a person's work: the share of their papers on the better fitting of two OpenAlex topics,
@@ -291,29 +652,32 @@ async function addSubjects(list){let failed=false;for(let i=0;i<list.length;i+=4
 function drawMates(){const ours=mates.filter(a=>a.share>=SHARE),lists={many:ours.filter(a=>a.works.size>2),few:ours.filter(a=>a.works.size<3),other:mates.filter(a=>!ours.includes(a))};$('mates').hidden=false;
  const row=a=>`<label><input type="checkbox" data-o="${a.orcid}"><span><b>${esc(a.name)}</b> <span class="soft">${a.works.size} paper${a.works.size===1?'':'s'} with the group, latest ${a.last||'unknown'} · <a href="https://orcid.org/${a.orcid}" target="_blank" rel="noopener">${a.orcid}</a></span></span></label>`;
  const block=(k,h)=>lists[k].length?`<h3>${h} (${lists[k].length})</h3><label class="all"><input type="checkbox" data-all="${k}"><span>Select all ${lists[k].length}</span></label>${lists[k].map(row).join('')}`:'';
- $('mates').innerHTML=mates.length?`<h2>Space plasma people at MSSL</h2><p>Tick the ones who belong to the group. Their MSSL papers are added too. Solar and planetary researchers can appear here, because their subjects overlap.</p>${block('many','3 or more papers with the group')}${block('few','1 or 2 papers with the group')}${lists.other.length?`<details${ours.length?'':' open'}><summary>Mostly other subjects, or subject not known (${lists.other.length})</summary>${lists.other.map(row).join('')}</details>`:''}<div class="acts confirm"><button id="addmates" class="primary" disabled>Tick someone to add</button> <span id="merr" class="soft" role="status">${EDITORS}</span></div>`:'<p>No one new was found.</p>';
+ $('mates').innerHTML=mates.length?`<h2>Space plasma people at MSSL</h2>${block('many','3 or more papers with the group')}${block('few','1 or 2 papers with the group')}${lists.other.length?`<details${ours.length?'':' open'}><summary>Mostly other subjects, or subject not known (${lists.other.length})</summary>${lists.other.map(row).join('')}</details>`:''}<div class="acts confirm"><button id="addmates" title="For editors: opens GitHub, press Create there" class="primary" disabled>Tick someone to add</button> <span id="merr" class="soft" role="status"></span></div>`:'<p>No one new was found.</p>';
  if(!mates.length)return;const on=()=>mates.filter(a=>a.on),boxes=[...$('mates').querySelectorAll('input')];
  $('mates').onchange=e=>{const d=e.target.dataset;for(const a of d.all?lists[d.all]:mates.filter(x=>x.orcid===d.o))a.on=e.target.checked;
   for(const b of boxes)b.checked=b.dataset.all?lists[b.dataset.all].every(a=>a.on):!!mates.find(a=>a.orcid===b.dataset.o).on;
   const n=on().length;$('addmates').disabled=!n;$('addmates').textContent=n?`Add ${n===1?on()[0].name:n+' people'} and their papers`:'Tick someone to add'};
  $('addmates').onclick=()=>{const l=on(),u=issueUrl(l.length===1?l[0].name:l.length+' people','people:\n'+l.map(a=>a.orcid+' '+a.name).join('\n')+'\n');$('merr').textContent=u.length>7000?'Too many people for one go. Tick fewer.':window.open(u,'_blank')?PRESS:BLOCKED}}
 $('nname').onkeydown=$('norcid').onkeydown=e=>{if(e.key==='Enter'&&!$('check').disabled)$('check').onclick()};
-$('check').onclick=async()=>{const name=latin(strip($('nname').value)),orcid=oid($('norcid').value),err=t=>{$('nerr').textContent=t};err('');$('new').hidden=true;
+$('check').onclick=()=>lookUp();
+/* someone in people.csv opens from the saved answers. live = search again now */
+async function lookUp(live=false){const name=latin(strip($('nname').value)),orcid=oid($('norcid').value),err=t=>{$('nerr').textContent=t};err('');$('new').hidden=true;
  if(!/^[^\s,":]+( [^\s,":]+)+$/.test(name))return err('Enter a first and last name, without commas.');
  if(!okOrcid(orcid))return err('That is not a valid ORCID iD. Check it for a typing mistake.');
  $('check').disabled=true;$('check').textContent='Searching…';
- try{const[b,c,i]=await Promise.all([load('papers.bib'),load('people.csv'),load('ignored.txt').catch(()=>'')]);papers=parseBib(b);people=parsePeople(c);ignoredText=i;index();
-  const r=await Promise.allSettled([fromCrossref(orcid),fromOpenAlex(orcid)]),byName=await fromCrossref(orcid,name).catch(()=>null),lists=r.filter(x=>x.status==='fulfilled').map(x=>x.value);let partial=false;
+ try{const[b,c,i]=await Promise.all([load('papers.bib'),load('people.csv'),load('ignored.txt').catch(()=>''),loadIndex()]);papers=parseBib(b);people=parsePeople(c);ignoredText=i;index();
+  const m=people.find(q=>oid(q.orcid)===orcid),kept=!live&&m?await fromSaved(orcid):null;if(kept)kept[2]=readCrossref(kept[2],orcid,m.name);
+  const[byName,...r]=kept?[kept[2],{status:'fulfilled',value:kept[0]},{status:'fulfilled',value:kept[1]}]:await Promise.all([fromCrossref(orcid,name).catch(()=>null),...[fromCrossref(orcid),fromOpenAlex(orcid)].map(p=>p.then(value=>({status:'fulfilled',value}),()=>({status:'rejected'})))]),lists=r.filter(x=>x.status==='fulfilled').map(x=>x.value);let partial=false;
   if(r[1].status==='fulfilled'){const known=new Set([...papers.filter(p=>p.affil!=='no').map(p=>p.doi),...(r[0].value||[]).filter(x=>x.affil==='yes').map(x=>x.doi)]);partial=await fillCut(r[1].value,known,orcid)||r[1].value.partial}
   const sources=lists.length;
   if(!lists.length)return err('Crossref and OpenAlex could not be reached. Try again in a few minutes.');
   const names=[...new Set(lists.flat().map(x=>x.me).filter(Boolean))];
   if(byName)lists.push(byName);
   if(names.length&&!names.some(n=>isBy(name,n)))return err(`That ORCID iD belongs to ${names[0]}, not ${name}. If it is the same person, enter the name as it is on their papers.`);
-  person={name,orcid};sort(lists);collect(lists);drawNew(sources<2?`${r[0].status==='rejected'?'Crossref':'OpenAlex'} could not be reached, so some papers may be missing.`:partial||!byName?'One of the searches only answered in part, so some papers may be missing. Try again later.':'')
+  person={name,orcid,rows:rowsOf(lists),saved:kept?index0[orcid].saved:''};drawPeople();sort(lists);collect(lists);drawNew(sources<2?`${r[0].status==='rejected'?'Crossref':'OpenAlex'} could not be reached, so some papers may be missing.`:partial||!byName?'One of the searches only answered in part, so some papers may be missing. Try again later.':'')
  }catch(e){err('The search failed. Reload the page and try again.');console.error(e)}
- finally{$('check').disabled=false;$('check').textContent='Look up'}};
+ finally{$('check').disabled=false;$('check').textContent='Look up'}}
 
-Promise.all([load('papers.bib'),load('people.csv')]).then(([b,c])=>{papers=parseBib(b);people=parsePeople(c);index();$('who').insertAdjacentHTML('beforeend',people.map(m=>`<option>${esc(m.name)}</option>`).join(''));drawPeople();
+Promise.all([load('papers.bib'),load('people.csv'),loadIndex()]).then(([b,c])=>{papers=parseBib(b);people=parsePeople(c);index();$('who').insertAdjacentHTML('beforeend',people.map(m=>`<option>${esc(m.name)}</option>`).join(''));drawPeople();
  $('yr').insertAdjacentHTML('beforeend',[...new Set(papers.filter(p=>p.title&&p.year).map(p=>p.year))].sort((a,b)=>b-a).map(y=>`<option>${y}</option>`).join(''));draw()}).catch(()=>$('sum').textContent='The list could not be loaded. If you opened this file from a folder, view it on GitHub Pages instead.');
 </script></body></html>

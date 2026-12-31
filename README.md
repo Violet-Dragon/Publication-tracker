@@ -65,10 +65,10 @@ To run the update now, open **Actions > Add people and their papers > Run workfl
 
 To add papers without waiting for Monday:
 
-- **For one person:** on **People**, find them under **Group members** and press **Check for new**. If it finds any, press the **Add** button, then **Create** on GitHub.
-- **For the whole group:** press **Update everyone's papers**, then **Create** on GitHub. It adds the same papers as the weekly update, but does not make the list to check.
+- **For one person:** on **People**, press the update symbol (a round arrow) beside their name. If it finds any, press the **Add** button, then **Create** on GitHub.
+- **For all group members:** press **Update everyone's papers**, then **Create** on GitHub. It adds the same papers as the weekly update, but does not make the list to check.
 
-Members who are not editors can press **Check for new** too. Their request waits under **Issues** until an editor does the same check and closes it.
+Members who are not editors can do this too. Their request waits under **Issues** until an editor does the same check and closes it.
 
 A very new paper may not be in the public records yet, so try again a week or two later. If it is listed under "Not added: no affiliation recorded", tick it before you press **Add**. If it is not found at all, add it by hand.
 
@@ -89,7 +89,18 @@ Click **Add or correct a paper** on the page, paste the BibTeX at the end of `pa
 
 ### Edit the list of people
 
-Add or change a line in `people.csv`: `First Last,0000-0000-0000-0000,2025-09-22,2029-09-30`. The dates are when they joined and when their membership ends, and can be left empty: `First Last,0000-0000-0000-0000,,`. Members' names are bold on the page. Updates stop looking for someone 18 months after their end date.
+Add or change a line in `people.csv`: `First Last,0000-0000-0000-0000,2025-09-22,2029-09-30,`. The dates are when they joined and when their membership ends, and can be left empty: `First Last,0000-0000-0000-0000,,,`. Members' names are bold on the page. Updates stop looking for someone 18 months after their end date.
+
+**People** shows two lists, and the last column of `people.csv`, `group`, decides who is where:
+
+- **Group members** (`yes` or empty): searched for every Monday.
+- **Also published with MSSL** (`no`): searched for once a year, by the Monday update. Their MSSL papers stay on the website, and clicking the name shows them.
+
+The update writes `no` by itself, once, when every paper newer than someone's last MSSL one names only other places. Years without papers, and papers with no affiliation recorded, are ignored. If that is wrong, press the symbol beside the name (a person with a plus), then **Create** on GitHub. That writes `yes`, which is never changed automatically. A late MSSL paper by someone in the second list is added sooner if a co-author in the group has it too, or by hand.
+
+### Why the people on the list open at once
+
+The Monday update, and every request to add papers, save what Crossref and OpenAlex answered in the folder `saved`. Clicking a name reads that and shows the date; **Check for newer** searches again. If a search fails, the older file stays. Do not edit these files by hand. Until the first run, and for people who are not on the list, the page searches live.
 
 ### Work on your own computer
 

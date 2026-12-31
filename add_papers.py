@@ -13,6 +13,12 @@ Python 3.8 or later, nothing else.
 
 Once a week the workflow runs it for everyone with WEEKLY=true, and nobody watching. Papers
 are then added as usual, and the doubtful ones are listed in check.md, a second file name.
+
+What Crossref and OpenAlex answered about each person in people.csv is kept in saved/, so the
+website opens them at once. The files hold the answers only: index.html decides what they mean.
+The group column of people.csv says who is in the group. When every newer paper of someone names
+other places, "no" is written there, and the weekly run then looks them up only once a year. "yes" is
+a person's choice and stays. A request with "group: yes" or "group: no" only changes that column.
 """
 import csv
 import datetime
@@ -42,6 +48,7 @@ NOT_PAPERS = re.compile(r"peer-review|dataset|component|paratext|supplementary|g
 WHY = {"unknown": "no affiliation is recorded", "dept": "it names UCL, but not MSSL",
        "bare": "it only says University College London, and no other paper by this person names MSSL"}
 ABSTRACT_VENUE = re.compile(r"abstracts|general assembly|meeting", re.I)
+SAVED = HERE / "saved"
 
 
 def parse(body):
@@ -109,6 +116,10 @@ def openalex_places(me):
     return raw + [k for k in known if MSSL.search(k)] if raw else known
 
 
+def institutions(me):
+    return [x["display_name"] for x in (me or {}).get("institutions") or [] if x.get("display_name")]
+
+
 def is_preprint(doi, venue):
     return bool(PREPRINT_DOI.match(doi) or PREPRINT_VENUE.search(venue or ""))
 
@@ -117,9 +128,42 @@ def year_of(item):
     return ((item.get("issued") or {}).get("date-parts") or [[None]])[0][0] or 0
 
 
-def from_crossref(orcid):
+def slim_crossref(i, mine):
+    """One Crossref answer with only what index.html reads. mine says which author is the person."""
+    author = lambda a: {k: a[k] for k in ("given", "family", "name") if a.get(k)}
+    own = lambda a: {k: a[k] for k in ("ORCID", "affiliation") if a.get(k)} if mine(a) else {}
+    return {**{k: i[k] for k in ("DOI", "title", "container-title", "issued", "type") if i.get(k)},
+            "author": [{**author(a), **own(a)} for a in i.get("author", [])]}
+
+
+def slim_openalex(w, orcid):
+    """The same for OpenAlex. Affiliations are kept for the person, and for co-authors at MSSL."""
+    def author(a):
+        who, places = a.get("author") or {}, openalex_places(a)
+        out = {"author": {"display_name": who.get("display_name")}}
+        if is_orcid(who.get("orcid"), orcid):
+            out["author"]["orcid"] = who["orcid"]
+            out["raw_affiliation_strings"] = a.get("raw_affiliation_strings") or []
+            out["institutions"] = [{"display_name": x.get("display_name")} for x in a.get("institutions") or []]
+        elif who.get("orcid") and any(MSSL.search(p or "") for p in places):
+            out["author"]["orcid"] = who["orcid"]
+            out["raw_affiliation_strings"] = [next(p for p in places if MSSL.search(p or ""))]
+        return out
+    place = w.get("primary_location") or {}
+    out = {k: w[k] for k in ("id", "doi", "display_name", "type", "publication_year") if w.get(k)}
+    out["primary_location"] = {k: place[k] for k in ("raw_source_name", "landing_page_url") if place.get(k)}
+    if (place.get("source") or {}).get("display_name"):
+        out["primary_location"]["source"] = {"display_name": place["source"]["display_name"]}
+    if (w.get("primary_topic") or {}).get("display_name"):
+        out["primary_topic"] = {"display_name": w["primary_topic"]["display_name"]}
+    out["authorships"] = [author(a) for a in w.get("authorships") or []]
+    return out
+
+
+def from_crossref(orcid, raw):
     out = []
     for i in fetch(f"https://api.crossref.org/works?filter=orcid:{orcid}&rows=1000")["message"]["items"]:
+        raw[i["DOI"].lower()] = slim_crossref(i, lambda a: is_orcid(a.get("ORCID"), orcid))
         me = next((a for a in i.get("author", []) if is_orcid(a.get("ORCID"), orcid)), {})
         out.append({"doi": i["DOI"].lower(), "title": (i.get("title") or [""])[0], "item": i, "type": i.get("type"),
                     "venue": (i.get("container-title") or [""])[0], "me": f"{me.get('given', '')} {me.get('family', '')}",
@@ -127,7 +171,7 @@ def from_crossref(orcid):
     return out
 
 
-def from_crossref_by_name(name):
+def from_crossref_by_name(name, raw):
     """Papers that carry no ORCID iD for this person, but name them at MSSL."""
     query = urllib.parse.urlencode({"query.author": name, "query.affiliation": "Mullard Space Science Laboratory", "rows": 200})
     out = []
@@ -137,6 +181,7 @@ def from_crossref_by_name(name):
                     and verdict(x.get("name") for x in a.get("affiliation", [])) == "yes"):
                 out.append({"doi": i["DOI"].lower(), "title": (i.get("title") or [""])[0], "item": i, "type": i.get("type"),
                             "venue": (i.get("container-title") or [""])[0], "me": "", "year": year_of(i), "affil": "yes"})
+                raw[i["DOI"].lower()] = slim_crossref(i, lambda a: same_name(name, f"{a.get('given', '')} {a.get('family', '')}"))
                 break
     return out
 
@@ -145,29 +190,34 @@ def find_me(work, orcid):
     return next((a for a in work.get("authorships") or [] if is_orcid((a.get("author") or {}).get("orcid"), orcid)), None)
 
 
-def from_openalex(orcid, problems, name):
+def from_openalex(orcid, problems, name, raw):
+    """raw is given up (None in it) when the answer is not complete, so it is not saved."""
     out = []
     for page in range(1, 6):
         url = (f"https://api.openalex.org/works?filter=author.orcid:{orcid}&per-page=200&page={page}"
-               "&select=id,doi,display_name,type,publication_year,primary_location,is_authors_truncated,authorships")
+               "&select=id,doi,display_name,type,publication_year,primary_location,primary_topic,is_authors_truncated,authorships")
         try:
             works = (retry(fetch, url))["results"]
         except Exception:
             if page == 1:
                 raise
             problems.append(f"OpenAlex only answered in part for {name}, so some papers may be missing.")
+            raw[None] = None
             break
         for w in works:
             me = find_me(w, orcid)
             doi = DOI.search((w.get("doi") or "").lower())
+            raw[w.get("id") or ""] = slim_openalex(w, orcid)
             out.append({"doi": doi[0] if doi else "", "title": w.get("display_name") or "", "item": None,
                         "year": w.get("publication_year") or 0, "type": w.get("type"), "venue": ((w.get("primary_location") or {}).get("source") or {}).get("display_name") or "",
                         "me": ((me or {}).get("author") or {}).get("display_name") or "",
                         # lists of papers carry only the first 100 authors
                         "cut": (w.get("id") or "").split("/")[-1] if not me and w.get("is_authors_truncated") else "",
-                        "affil": verdict(openalex_places(me or {}))})
+                        "inst": institutions(me), "affil": verdict(openalex_places(me or {}))})
         if len(works) < 200:
             break
+    else:
+        raw[None] = None  # there are more than five pages
     return out
 
 
@@ -185,34 +235,44 @@ def full_name_fits(a, b):
     return short < 2 or a == b or short > 2 and (a.startswith(b) or b.startswith(a))
 
 
-def lookup(name, orcid, problems, known):
+def lookup(name, orcid, problems, known, answers):
     """This person's MSSL papers, and the ones where the record leaves it open.
-    One entry per paper, even if it also has a preprint. None if nothing could be read."""
-    works, reached = [], 0
-    for source, function in (("Crossref", lambda: retry(from_crossref, orcid)),
-                             ("OpenAlex", lambda: from_openalex(orcid, problems, name))):
+    One entry per paper, even if it also has a preprint. None if nothing could be read.
+    If every search answered in full, answers[orcid] is what the website needs."""
+    works, reached, raw = [], 0, {"crossref": {}, "openalex": {}, "byName": {}}
+    complete = True
+    for source, function in (("Crossref", lambda: retry(from_crossref, orcid, raw["crossref"])),
+                             ("OpenAlex", lambda: from_openalex(orcid, problems, name, raw["openalex"]))):
         try:
             works += function()
             reached += 1
         except Exception as e:
             print(f"{source}, {name}: {e}")
+            complete = False
             problems.append(f"{source} could not be reached for {name}, so some papers may be missing.")
     if not reached:
         return None
     try:
-        works += retry(from_crossref_by_name, name)
+        works += retry(from_crossref_by_name, name, raw["byName"])
     except Exception as e:
+        complete = False
         print(f"Crossref by name, {name}: {e}")
         problems.append(f"The search by name failed for {name}, so some papers may be missing.")
-    settled = known | {w["doi"] for w in works if w["affil"] == "yes"}
+    settled = {w["doi"] for w in works if w["doi"] and w["affil"] == "yes"}
     for w in works:
         if w.get("cut") and w["doi"] not in settled:
             try:
                 me = find_me(retry(fetch, f"https://api.openalex.org/works/{w['cut']}?select=authorships"), orcid)
-                w["affil"] = verdict(openalex_places(me or {}))
+                w["affil"], w["inst"] = verdict(openalex_places(me or {})), institutions(me)
+                full = next(x for k, x in raw["openalex"].items() if k and k.endswith("/" + w["cut"]))
+                if me:
+                    # kept apart from the list, which has only the first 100 authors
+                    full["me"] = slim_openalex({"authorships": [me]}, orcid)["authorships"][0]
             except Exception as e:
                 print(f"{w['doi']}: {e}")
-                problems.append(f"The affiliation of {name} could not be read for {w['doi'] or w['title']}.")
+                complete = False
+                if w["doi"] not in known:
+                    problems.append(f"The affiliation of {name} could not be read for {w['doi'] or w['title']}.")
     names = {w["me"].strip() for w in works if w["me"].strip()}
     if names and not any(same_name(name, n) for n in names):
         problems.append(f"The ORCID iD {orcid} belongs to {sorted(names)[0]}, not {name}. Nothing was added.")
@@ -226,10 +286,16 @@ def lookup(name, orcid, problems, known):
         key = key if len(key) > 25 else w["doi"] or key
         old = best.get(key)
         affil = max(w["affil"], old["affil"] if old else "unknown", key=RANK.get)
-        best[key] = {**(w if not old or score(w) > score(old) else old), "affil": affil}
+        inst = w.get("inst") or (old or {}).get("inst") or []
+        best[key] = {**(w if not old or score(w) > score(old) else old), "affil": affil, "inst": inst}
     accept = {"yes", "bare"} if any(w["affil"] == "yes" for w in best.values()) else {"yes"}
     papers = [w for w in best.values() if w["doi"]
               and not ABSTRACT_DOI.match(w["doi"]) and not ABSTRACT_VENUE.search(w["venue"])]
+    if complete and None not in raw["openalex"]:
+        # for the list on People: the year of each paper, what it names, and where else that is
+        years = [[w["year"], w["affil"]] + ([w["inst"]] if w["affil"] in ("no", "dept") else []) for w in papers
+                 if w["year"] and w["affil"] != "unknown" and not NOT_PAPERS.search(w["type"] or "")]
+        answers[orcid] = {"papers": sorted(years, key=str), "file": {k: [v[i] for i in sorted(v)] for k, v in raw.items()}}
     return ([w for w in papers if w["affil"] in accept],
             [w for w in papers if w["affil"] not in accept | {"no"} and not NOT_PAPERS.search(w["type"] or "")])
 
@@ -298,12 +364,75 @@ def check_list(added, doubtful):
         out += [""]
     if doubtful:
         out += ["### Not added", "",
-                "To add one, open **People** on the website, press **Check for new** beside the name, open the "
+                "To add one, open **People** on the website, click the name (or use **Look up** if they are not in the group), open the "
                 "**Not added** lists, tick the paper and press **Add**. If it is not an MSSL paper, do nothing.", ""]
         out += [line(w) + f" ({w['why']})" for w in doubtful] + [""]
     if out:
         out += ["Each paper is listed only once. Close this issue when you are done."]
     return "\n".join(out)
+
+
+def year_ago(orcid):
+    """True if this person's last complete search is a year old, or there was none."""
+    try:
+        saved = json.loads((SAVED / "index.json").read_text(encoding="utf-8"))[orcid]["saved"]
+    except (OSError, ValueError, KeyError):
+        return True
+    return saved <= (datetime.date.today() - datetime.timedelta(days=364)).isoformat()
+
+
+def elsewhere(papers):
+    """True if this person has MSSL papers, and every newer one names only other places.
+    Years without papers, and papers without an affiliation, say nothing."""
+    if not any(p[1] == "yes" for p in papers):
+        return False
+    last = max(p[0] for p in papers if p[1] in ("yes", "bare"))
+    newer = [p for p in papers if p[0] > last]
+    return bool(newer) and all(p[1] == "no" for p in newer)
+
+
+def write_json(path, data):
+    """One paper per line, so that a weekly change stays small in the history."""
+    line = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+    text = ",\n".join(json.dumps(k) + ":" + ("[\n" + ",\n".join(map(line, v)) + "\n]" if isinstance(v, list) and v else line(v))
+                      for k, v in data.items())
+    path.write_text("{\n" + text + "\n}\n", encoding="utf-8")
+
+
+def save(answers, member_ids):
+    """Keep the answers for the website. Someone whose search failed keeps the older file."""
+    SAVED.mkdir(exist_ok=True)
+    try:
+        index = json.loads((SAVED / "index.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        index = {}
+    for orcid, a in answers.items():
+        if orcid in member_ids:
+            write_json(SAVED / f"{orcid}.json", a["file"])
+            index[orcid] = {"saved": datetime.date.today().isoformat(), "papers": a["papers"]}
+    for path in SAVED.glob("*.json"):  # people who were taken off people.csv
+        if ORCID.fullmatch(path.stem) and path.stem not in member_ids:
+            path.unlink()
+    write_json(SAVED / "index.json", {k: index[k] for k in sorted(index) if k in member_ids})
+
+
+def move(path, orcid, group):
+    """Set the group column for one person. Returns the name, or None if nobody has this iD."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rows = [r for r in csv.reader(f) if any(c.strip() for c in r)]
+    head = rows[0]
+    if "group" not in head:
+        head.append("group")
+    who, at = head.index("orcid"), head.index("group")
+    name = None
+    for row in rows[1:]:
+        row += [""] * (len(head) - len(row))
+        if row[who].strip().upper() == orcid:
+            row[at], name = group, row[head.index("name")].strip()
+    if name:
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows(rows)
+    return name
 
 
 def main():
@@ -312,11 +441,22 @@ def main():
     bib_file, people_file, ignored_file = (HERE / f for f in ("papers.bib", "people.csv", "ignored.txt"))
     with open(people_file, encoding="utf-8-sig", newline="") as f:
         members = [{k: (v or "").strip() for k, v in row.items() if k} for row in csv.DictReader(f)]
+    member_ids = {m.get("orcid", "").upper() for m in members} - {""}
+    group = re.search(r"^group:[ \t]*(yes|no)[ \t]*$", body, re.M)
+    if group:
+        (name, orcid), = parse(body)[0]
+        name = move(people_file, orcid, group[1])
+        save({}, member_ids)
+        s = (f"{name} is now listed under {'Group members' if group[1] == 'yes' else 'Also published with MSSL'}." if name
+             else f"**Needs a look**\n- Nobody in people.csv has the ORCID iD {orcid}, so nobody was moved.")
+        Path(sys.argv[1]).write_text(s + "\n", encoding="utf-8")
+        return print(s)
     if body.strip() == "everyone":
-        # Someone is left out 18 months after their end date
+        # Left out: people who are not in the group any more, and 18 months after an end date
         cutoff = (datetime.date.today() - datetime.timedelta(days=548)).isoformat()
+        due = lambda m: (m.get("group") or "").lower() != "no" or weekly and year_ago(m["orcid"].upper())
         people = [(m["name"], m["orcid"].upper()) for m in members
-                  if m.get("orcid") and not (m.get("ends") and m["ends"] < cutoff)]
+                  if m.get("orcid") and due(m) and not (m.get("ends") and m["ends"] < cutoff)]
         extra, skip = [], []
     else:
         people, extra, skip = parse(body)
@@ -335,9 +475,9 @@ def main():
 
     problems, wanted, new_people, already = [], {d: None for d in extra if d not in known}, [], 0
     unsure, bare, read = {}, {}, 0
-    member_ids = {m.get("orcid", "").upper() for m in members}
+    answers = {}
     for name, orcid in people:
-        result = lookup(name, orcid, problems, known)
+        result = lookup(name, orcid, problems, known, answers)
         if result is None:
             continue
         works, doubtful = result
@@ -400,7 +540,11 @@ def main():
     if entries:
         append(bib_file, "\n" + "\n".join(entries))
     if new_people:
-        append(people_file, "\n".join(f"{n},{o},," for n, o in new_people))
+        append(people_file, "\n".join(f"{n},{o},,," for n, o in new_people))
+    save(answers, member_ids)
+    chosen = {m.get("orcid", "").upper() for m in members if m.get("group")}
+    moved = [move(people_file, o, "no") for o, a in answers.items()
+             if o in member_ids - chosen and elsewhere(a["papers"])]
     if skip:
         append(ignored_file, "\n".join(f"{d} {people[0][1]}" for d in skip))
 
@@ -415,6 +559,9 @@ def main():
         s += f" Will not suggest again: {len(skip)}."
     if failed:
         problems.append("Could not be looked up, so not added: " + ", ".join(failed))
+    if moved:
+        s += (f"\n\nNow under Also published with MSSL, because all their newer papers name other places: {', '.join(moved)}. "
+              "They are now searched for only once a year. If that is wrong, press the symbol beside the name on the website.")
     if problems:
         s += "\n\n**Needs a look**\n" + "\n".join(f"- {p}" for p in problems)
     if weekly:
