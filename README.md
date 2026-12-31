@@ -6,24 +6,29 @@ Anyone can read it and take a list of papers from it. People invited to this rep
 
 ## Get a list of papers (no account needed)
 
-**A group member's papers.** On **Publications**, choose the name under **Person**, and a year if you like. **Copy this list** is for Word or email. **Download BibTeX** saves the papers showing as a `.bib` file.
+**From the website's own list.** On **Publications**, choose a name under **Person**, and a year if you like. **Copy this list** is for Word or email. **Download BibTeX** saves the papers showing as a `.bib` file.
 
 ![The Publications tab with one person chosen, showing their papers by year and the copy and download buttons](images/publications.png)
 
-**Anyone's papers, also if they are not in the group.** On **People**, enter the name and ORCID iD and press **Look up**. Under **Get this list**:
+**Anyone's papers.** On **People**, click a group member's name, or enter any name and ORCID iD and press **Look up**. You can then:
 
-1. Choose **MSSL papers** or **All papers**.
-2. If some are missing, open **Add missing papers** and paste BibTeX, for example from Google Scholar (tick the papers in your profile, then Export > BibTeX). Papers already in the list are not added twice.
-3. Press **Copy list** or **Download BibTeX**.
+- **Narrow the list** by first author or co-author, affiliation, topic, journal, or a search.
+- **Tidy it** with **Edit list**: hide papers, or change their order within a year.
+- **Add missing papers** by hand, or paste BibTeX from Google Scholar.
+- **Copy list** or **Download BibTeX**.
+- **Copy a graph** of the topics, journals or co-authors, as text or as an image.
 
-![The People tab after looking up a made-up person, Jane Doe, with the Get this list section open](images/get-a-list.png)
+![The People tab after looking up a made-up person, Jane Doe, with the filters, the copy buttons and a chart of topics](images/get-a-list.png)
 
 *Jane Doe and these papers are made up for the picture.*
 
-Nothing you do there is saved to the website. Check the list before you use it:
+The **Tour** button shows each part on the page itself.
+
+Nothing you do there is saved, or added to the website. Check the list before you use it:
 
 - Papers that the publisher did not link to an ORCID iD or to MSSL can be missing.
 - Conference abstracts are only included if you tick them.
+- Topics come from OpenAlex, which assigns them automatically, so some can be wrong. **Edit topics** under the graph corrects them in your copy.
 - Entries have the title, authors, journal, year and DOI, but usually no volume or page numbers.
 - Google Scholar can shorten long author lists. These end in "et al.", so check that your name is still there.
 
